@@ -2,9 +2,14 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
+import Button from './shared/ui/button/Button'
 
 function App() {
   const [count, setCount] = useState(0)
+
+  const handleClick = () => {
+    alert("This is an alert message!"); // Отображаем alert с произвольным текстом
+  };
 
   return (
     <>
@@ -18,9 +23,7 @@ function App() {
       </div>
       <h1>Vite + React</h1>
       <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
+        <Button className="button" disabled={true} onClick={handleClick}>Click me to open an alert</Button>
         <p>
           Edit <code>src/App.tsx</code> and save to test HMR
         </p>
