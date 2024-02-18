@@ -5,7 +5,6 @@ import './App.css'
 import Button from './shared/ui/button/Button'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   const handleClick = () => {
     alert("This is an alert message!"); // Отображаем alert с произвольным текстом
