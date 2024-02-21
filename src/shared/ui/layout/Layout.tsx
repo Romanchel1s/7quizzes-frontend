@@ -1,5 +1,6 @@
-import { ReactNode } from "react";
 import "./Layout.css";
+
+import { ReactNode } from "react";
 
 type LayoutProps = {
   children?: ReactNode;
@@ -8,10 +9,12 @@ type LayoutProps = {
 
 const Layout = ({ children }: LayoutProps) => {
   return (
-    <div>
-      <header>
+    <div className="layout__wrapper">
+      <header className="layout__header">
         <h1 className="layout__title">7 Quizzes</h1>
-        <a href="#">Game rules </a>
+        <a className="layout__link" href="#">
+          Game rules{" "}
+        </a>
       </header>
       <main>{children}</main>
     </div>
