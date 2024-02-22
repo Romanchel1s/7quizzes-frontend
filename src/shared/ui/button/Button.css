@@ -1,24 +1,26 @@
 .button {
-    font-size: 15px;
-    font-weight: 400;
-    font-family: Roboto, sans-serif;
-    box-shadow: 0px 2px 4px 0px #74BBFD4D;
-    background-color: #74BBFD;
-    border-radius: 5px;
-    color: #FFFFFF;
+  max-width: 190px;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 400;
+  font-family: Roboto, sans-serif;
+  box-shadow: 0px 2px 4px 0px #74bbfd4d;
+  background-color: #74bbfd;
+  border: none;
+  border-radius: 5px;
+  color: #ffffff;
 }
 
 .button:hover {
-    background: #49A7FF;
+  background: #49a7ff;
 }
 
-.button--disabled {
-    font-size: 15px;
-    font-weight: 400;
-    font-family: Roboto, sans-serif;
-    box-shadow: 0px 2px 4px 0px #74BBFD4D;
-    background: #BDBDBD;
-    border-radius: 5px;
-    color: #FFFFFF;
-
+.button:disabled {
+  font-size: 15px;
+  font-weight: 400;
+  font-family: Roboto, sans-serif;
+  box-shadow: 0px 2px 4px 0px #74bbfd4d;
+  background: #bdbdbd;
+  border-radius: 5px;
+  color: #ffffff;
 }

@@ -1,0 +1,18 @@
+ul {
+  list-style-type: none;
+}
+
+.answer-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.answer-list__item-button {
+  max-width: 685px;
+  width: 100%;
+  height: 57px;
+  background: #e6f0ff;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 5px;
+}

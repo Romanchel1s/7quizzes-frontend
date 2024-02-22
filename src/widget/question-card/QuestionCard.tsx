@@ -1,3 +1,5 @@
+import "./QuestionCard.css";
+
 import AnswerQuestion from "../../features/answer-question/AnswerQuestion";
 import ChooseAnswer from "../../features/choose-answer/ChooseAnswer";
 
@@ -14,15 +16,17 @@ const QuestionCard = ({
 }: QuestionCardProps) => {
   return (
     <div className="question-card">
-      <header className="question-card__header">
-        <h2 className="question-card__title">Question {questionNumber}</h2>
-        <p>Points: {points}</p>
-      </header>
-      <main className="question-card__main">
-        <p className="question-card__description">{description}</p>
-        <ChooseAnswer answers={["Answer 1", "Answer 2", "Answer 3"]} />
-      </main>
-      <AnswerQuestion />
+      <div className="question-card__wrapper">
+        <header className="question-card__header">
+          <h2 className="question-card__title">Question {questionNumber}</h2>
+          <p className="question--card_points">Points: {points}</p>
+        </header>
+        <main className="question-card__main">
+          <p className="question-card__description">{description}</p>
+          <ChooseAnswer answers={["Answer 1", "Answer 2", "Answer 3"]} />
+        </main>
+        <AnswerQuestion />
+      </div>
     </div>
   );
 };
