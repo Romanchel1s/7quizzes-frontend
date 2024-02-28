@@ -8,19 +8,24 @@
     "build": "tsc && vite build",
     "lint": "eslint ./src --ext ts,tsx --report-unused-disable-directives --max-warnings 0 && prettier --check ./src",
     "lint-fix": "eslint --fix ./src && prettier --write ./src",
-    "test": "prettier --check ./src",
     "preview": "vite preview",
     "prepare": "husky install"
   },
   "lint-staged": {
-    "**/*.css": ["stylelint --fix"],
-    "**/*.{ts,tsx}": ["eslint --fix"]
+    "**/*.css": [
+      "stylelint --fix ."
+    ],
+    "**/*.{ts,tsx}": [
+      "prettier --fix ."
+    ]
   },
   "dependencies": {
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
   "devDependencies": {
+    "@commitlint/cli": "^19.0.2",
+    "@commitlint/config-conventional": "^19.0.0",
     "@types/react": "^18.2.55",
     "@types/react-dom": "^18.2.19",
     "@typescript-eslint/eslint-plugin": "^6.21.0",
