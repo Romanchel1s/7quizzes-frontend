@@ -1,7 +1,7 @@
 import Button from "../../shared/ui/button/Button";
 
 const handleClick = () => {
-  alert("Answer is accepted"); // Отображаем alert с произвольным текстом
+  alert("Answer is accepted");
 };
 
 const AnswerQuestion = () => {

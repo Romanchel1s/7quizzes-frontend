@@ -5,18 +5,8 @@ const GameProcess = () => {
     <>
       <QuestionCard
         questionNumber={1}
-        points={10}
-        description="What is the capital of Canada?"
-      />
-      <QuestionCard
-        questionNumber={2}
-        points={10}
-        description="What is the capital of France?"
-      />
-      <QuestionCard
-        questionNumber={3}
-        points={10}
-        description="What is the capital of Germany?"
+        points={0}
+        description="Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat?"
       />
     </>
   );

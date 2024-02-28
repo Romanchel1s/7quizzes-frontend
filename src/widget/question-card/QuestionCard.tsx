@@ -23,9 +23,11 @@ const QuestionCard = ({
         </header>
         <main className="question-card__main">
           <p className="question-card__description">{description}</p>
-          <ChooseAnswer answers={["Answer 1", "Answer 2", "Answer 3"]} />
+          <ChooseAnswer
+            answers={["Answer 1", "Answer 2", "Answer 3", "Answer 4"]}
+          />
+          <AnswerQuestion />
         </main>
-        <AnswerQuestion />
       </div>
     </div>
   );
