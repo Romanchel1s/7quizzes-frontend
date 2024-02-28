@@ -1,3 +1,5 @@
+import Button from "../../shared/ui/button/Button";
+
 import "./ChooseAnswer.css";
 
 type ChooseAnswerProps = {
@@ -9,7 +11,9 @@ const ChooseAnswer = ({ answers }: ChooseAnswerProps) => {
     <ul className="answer-list">
       {answers.map((answer) => (
         <li key={answer} className="answer-list__item">
-          <button className="answer-list__item-button">{answer}</button>
+          <Button className="answer-list__item-button" disabled={false}>
+            {answer}
+          </Button>
         </li>
       ))}
     </ul>

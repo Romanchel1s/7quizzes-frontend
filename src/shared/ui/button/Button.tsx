@@ -1,6 +1,6 @@
-import "./Button.css";
-
 import { ReactNode } from "react";
+
+import "./Button.css";
 
 type ButtonProps = {
   className: string;

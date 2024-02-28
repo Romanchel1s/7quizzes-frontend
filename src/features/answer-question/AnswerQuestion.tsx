@@ -6,7 +6,7 @@ const handleClick = () => {
 
 const AnswerQuestion = () => {
   return (
-    <Button className="button" disabled={false} onClick={handleClick}>
+    <Button className="answer-button" disabled={false} onClick={handleClick}>
       Answer
     </Button>
   );

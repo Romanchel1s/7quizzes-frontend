@@ -1,6 +1,6 @@
-import "./Layout.css";
-
 import { ReactNode } from "react";
+
+import "./Layout.css";
 
 type LayoutProps = {
   children?: ReactNode;

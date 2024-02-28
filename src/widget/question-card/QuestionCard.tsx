@@ -1,7 +1,7 @@
-import "./QuestionCard.css";
-
 import AnswerQuestion from "../../features/answer-question/AnswerQuestion";
 import ChooseAnswer from "../../features/choose-answer/ChooseAnswer";
+
+import "./QuestionCard.css";
 
 type QuestionCardProps = {
   questionNumber: number;
