@@ -11,8 +11,8 @@ ul {
 
 .answer-list__item-button {
   width: 100%;
-  max-width: 685px;
-  height: 57px;
+  max-width: var(--answer-button-width);
+  height: var(--answer-button-height);
   padding-right: 25px;
   padding-left: 25px;
   margin-bottom: 15px;
@@ -23,7 +23,15 @@ ul {
   color: black;
   text-align: left;
   letter-spacing: 0;
-  background: #e6f0ff;
+  background: var(--answer-button-color-active);
   border: none;
-  border-radius: 5px;
+  border-radius: 10px;
+}
+
+.answer-list__item-button:hover {
+  background: var(--answer-button-color-hover);
+}
+
+.answer-list__item-button:focus {
+  background: var(--answer-button-color-onclick);
 }

@@ -5,3 +5,19 @@
     url("fonts/Roboto-Regular.woff2") format("woff2");
   font-display: swap;
 }
+
+:root {
+  --buton-color-active: #06f;
+  --button-color-hover: #297fff;
+  --button-color-onclick: #005ce5;
+  --button-color-disabled: #c1c1c1;
+  --button-width: 190px;
+  --button-height: 55px;
+  --answer-button-color-active: #e6f0ff;
+  --answer-button-color-hover: #d9e8ff;
+  --answer-button-color-onclick: #c0d9ff;
+  --answer-button-color-wrong: #ffd9d9;
+  --answer-button-color-right: #ccffe0;
+  --answer-button-width: 685px;
+  --answer-button-height: 57px;
+}
