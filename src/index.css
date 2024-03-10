@@ -20,4 +20,13 @@
   --answer-button-color-right: #ccffe0;
   --answer-button-width: 685px;
   --answer-button-height: 57px;
+  --main-font: roboto, sans-serif;
+  --question-card-padding: 57px 97px 46px;
+  --button-text-color: #fff;
+  --button-shadow-color: #74bbfd4d;
+  --question-card-background-color: white;
+  --answer-text-color: black;
+  --header-background-color: white;
+  --title-color: #06f;
+  --layout-link-color: #393939;
 }

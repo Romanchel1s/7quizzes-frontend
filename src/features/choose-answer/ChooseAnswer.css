@@ -16,11 +16,11 @@ ul {
   padding-right: 25px;
   padding-left: 25px;
   margin-bottom: 15px;
-  font-family: Roboto, sans-serif;
+  font-family: var(--main-font);
   font-size: 20px;
   font-weight: 400;
   line-height: 23px;
-  color: black;
+  color: var(--answer-text-color);
   text-align: left;
   letter-spacing: 0;
   background: var(--answer-button-color-active);
