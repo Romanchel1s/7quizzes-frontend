@@ -47,7 +47,7 @@ describe("Button component tests", () => {
   });
   test("disabled button has correct modifier class", () => {
     const { getByText } = render(
-      <Button className="button" disabled={true}>
+      <Button className="button-test" disabled={true}>
         Test button
       </Button>
     );
@@ -55,5 +55,6 @@ describe("Button component tests", () => {
     const button = getByText("Test button");
     expect(button).toBeInTheDocument();
     expect(button).toHaveClass("button--disabled");
+    expect(button).toHaveClass("button-test");
   });
 });
