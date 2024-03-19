@@ -1,0 +1,38 @@
+.game-finish-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 727px;
+  margin-top: 232px;
+  background-color: var(--question-card-background-color);
+  border-radius: 20px;
+}
+
+.game-finish-card--title {
+  margin-top: 88px;
+  font-family: var(--main-font);
+  font-size: 50px;
+  font-weight: 500;
+  line-height: 58.59px;
+  color: var(--title-color);
+  text-align: left;
+}
+
+.game-finish-card--text {
+  margin-top: 30px;
+  font-family: var(--main-font);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 32.81px;
+  text-align: left;
+}
+
+.game-finish-button {
+  margin-top: 67px;
+  margin-bottom: 85px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 23px;
+}
