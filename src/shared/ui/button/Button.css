@@ -1,11 +1,15 @@
 .button {
+  width: 100%;
+  max-width: 190px;
+  height: 55px;
+  font-family: Roboto, sans-serif;
   font-size: 15px;
   font-weight: 400;
-  font-family: Roboto, sans-serif;
-  box-shadow: 0px 2px 4px 0px #74bbfd4d;
+  color: #fff;
   background-color: #74bbfd;
+  border: none;
   border-radius: 5px;
-  color: #ffffff;
+  box-shadow: 0 2px 4px 0 #74bbfd4d;
 }
 
 .button:hover {
@@ -13,11 +17,11 @@
 }
 
 .button:disabled {
+  font-family: Roboto, sans-serif;
   font-size: 15px;
   font-weight: 400;
-  font-family: Roboto, sans-serif;
-  box-shadow: 0px 2px 4px 0px #74bbfd4d;
+  color: #fff;
   background: #bdbdbd;
   border-radius: 5px;
-  color: #ffffff;
+  box-shadow: 0 2px 4px 0 #74bbfd4d;
 }

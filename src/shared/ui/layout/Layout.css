@@ -1,0 +1,35 @@
+.layout {
+  width: 100%;
+  height: 100%;
+}
+
+.layout__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  height: 99px;
+  background-color: white;
+}
+
+.layout__link {
+  font-family: Roboto, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 23px;
+  color: #393939;
+  text-align: left;
+  text-decoration: none;
+  letter-spacing: 0;
+}
+
+.layout__title {
+  margin-right: 25em;
+  font-family: Roboto, sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 47px;
+  color: #06f;
+  text-align: left;
+  letter-spacing: 0;
+}

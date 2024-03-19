@@ -1,0 +1,29 @@
+ul {
+  list-style-type: none;
+}
+
+.answer-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 685px;
+}
+
+.answer-list__item-button {
+  width: 100%;
+  max-width: 685px;
+  height: 57px;
+  padding-right: 25px;
+  padding-left: 25px;
+  margin-bottom: 15px;
+  font-family: Roboto, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 23px;
+  color: black;
+  text-align: left;
+  letter-spacing: 0;
+  background: #e6f0ff;
+  border: none;
+  border-radius: 5px;
+}

@@ -65,5 +65,29 @@
     ],
     "simple-import-sort/imports": "error",
     "simple-import-sort/exports": "error"
-  }
+  },
+  "overrides": [
+    // override "simple-import-sort" config
+    {
+      "files": ["*.js", "*.jsx", "*.ts", "*.tsx"],
+      "rules": {
+        "simple-import-sort/imports": [
+          "error",
+          {
+            "groups": [
+              // External packages
+              ["^react", "^@?\\w"],
+              // Internal packages
+              ["^src(/.*|$)"],
+              // Parent imports or near file in current package
+              ["^\\./*", "^./\\w+$", "^\\.\\./*"],
+              ["(.svg|.png)"],
+              ["(.css|.scss)"]
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }
+

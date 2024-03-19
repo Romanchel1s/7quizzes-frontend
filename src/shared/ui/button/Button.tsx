@@ -1,9 +1,9 @@
-import "./Button.css";
-
 import { ReactNode } from "react";
 
+import "./Button.css";
+
 type ButtonProps = {
-  className?: string;
+  className: string;
   disabled: boolean;
   children: ReactNode;
   onClick?: () => void;
@@ -11,15 +11,21 @@ type ButtonProps = {
 
 const Button = ({
   className,
-  disabled,
-  onClick = () => {},
+  disabled = false,
+  onClick,
   children,
 }: ButtonProps) => {
+  const handleClick = () => {
+    if (onClick) {
+      onClick();
+    }
+  };
+
   return (
     <button
       className={`button ${className}`}
       disabled={disabled}
-      onClick={onClick}
+      onClick={handleClick}
       style={{ cursor: disabled ? "not-allowed" : "pointer" }}
     >
       {children}

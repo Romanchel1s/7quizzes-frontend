@@ -1,0 +1,51 @@
+.question-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 880px;
+  margin-top: 147px;
+  margin-bottom: 148px;
+  background-color: white;
+  border-radius: 10px;
+}
+
+.question-card__wrapper {
+  padding: 57px 97px 46px;
+}
+
+.question-card__header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.question-card__title {
+  margin-right: auto;
+  font-family: Roboto, sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 38px;
+  text-align: left;
+  letter-spacing: 0;
+}
+
+.question--card_points {
+  font-family: Roboto, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 23px;
+  text-align: left;
+  letter-spacing: 0;
+}
+
+.question-card__description {
+  margin-bottom: 35px;
+  font-family: Roboto, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 23px;
+  text-align: left;
+  letter-spacing: 0;
+}
