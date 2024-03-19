@@ -1,27 +1,25 @@
 .button {
   width: 100%;
-  max-width: 190px;
-  height: 55px;
-  font-family: Roboto, sans-serif;
+  max-width: var(--button-width);
+  height: var(--button-height);
+  font-family: var(--main-font);
   font-size: 15px;
   font-weight: 400;
-  color: #fff;
-  background-color: #74bbfd;
+  color: var(--button-text-color);
+  background-color: var(--buton-color-active);
   border: none;
-  border-radius: 5px;
-  box-shadow: 0 2px 4px 0 #74bbfd4d;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px 0 var(--button-shadow-color);
 }
 
 .button:hover {
-  background: #49a7ff;
+  background: var(--button-color-hover);
+}
+
+.button:focus {
+  background: var(--button-color-onclick);
 }
 
 .button:disabled {
-  font-family: Roboto, sans-serif;
-  font-size: 15px;
-  font-weight: 400;
-  color: #fff;
-  background: #bdbdbd;
-  border-radius: 5px;
-  box-shadow: 0 2px 4px 0 #74bbfd4d;
+  background: var(--button-color-disabled);
 }

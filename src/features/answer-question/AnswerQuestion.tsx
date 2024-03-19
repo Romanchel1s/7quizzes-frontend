@@ -1,5 +1,7 @@
 import Button from "../../shared/ui/button/Button";
 
+import "./AnswerQuestion.css";
+
 const handleClick = () => {
   alert("Answer is accepted");
 };

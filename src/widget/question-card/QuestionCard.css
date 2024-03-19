@@ -7,12 +7,12 @@
   max-width: 880px;
   margin-top: 147px;
   margin-bottom: 148px;
-  background-color: white;
-  border-radius: 10px;
+  background-color: var(--question-card-background-color);
+  border-radius: 20px;
 }
 
 .question-card__wrapper {
-  padding: 57px 97px 46px;
+  padding: var(--question-card-padding);
 }
 
 .question-card__header {
@@ -23,7 +23,7 @@
 
 .question-card__title {
   margin-right: auto;
-  font-family: Roboto, sans-serif;
+  font-family: var(--main-font);
   font-size: 32px;
   font-weight: 500;
   line-height: 38px;
@@ -32,7 +32,7 @@
 }
 
 .question--card_points {
-  font-family: Roboto, sans-serif;
+  font-family: var(--main-font);
   font-size: 20px;
   font-weight: 400;
   line-height: 23px;
@@ -42,7 +42,7 @@
 
 .question-card__description {
   margin-bottom: 35px;
-  font-family: Roboto, sans-serif;
+  font-family: var(--main-font);
   font-size: 20px;
   font-weight: 400;
   line-height: 23px;
