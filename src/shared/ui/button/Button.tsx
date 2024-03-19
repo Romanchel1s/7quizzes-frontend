@@ -23,7 +23,9 @@ const Button = ({
 
   return (
     <button
-      className={`button ${className}`}
+      className={
+        disabled ? `button--disabled ${className}` : `button ${className}`
+      }
       disabled={disabled}
       onClick={handleClick}
       style={{ cursor: disabled ? "not-allowed" : "pointer" }}

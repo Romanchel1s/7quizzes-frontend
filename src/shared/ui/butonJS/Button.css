@@ -1,0 +1,39 @@
+.button {
+  width: 100%;
+  max-width: var(--button-width);
+  height: var(--button-height);
+  font-family: var(--main-font);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--button-text-color);
+  background-color: var(--buton-color-active);
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px 0 var(--button-shadow-color);
+}
+
+.button:hover {
+  background: var(--button-color-hover);
+}
+
+.button:focus {
+  background: var(--button-color-onclick);
+}
+
+.button--disabled {
+  width: 100%;
+  max-width: var(--button-width);
+  height: var(--button-height);
+  font-family: var(--main-font);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--button-text-color);
+  background-color: var(--buton-color-active);
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px 0 var(--button-shadow-color);
+}
+
+.button--disabled:disabled {
+  background: var(--button-color-disabled);
+}
