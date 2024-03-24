@@ -7,12 +7,14 @@ type QuestionCardProps = {
   questionNumber: number;
   points: number;
   description: string;
+  answers: string[];
 };
 
 const QuestionCard = ({
   questionNumber,
   points,
   description,
+  answers,
 }: QuestionCardProps) => {
   return (
     <div className="question-card">
@@ -23,9 +25,7 @@ const QuestionCard = ({
         </header>
         <main className="question-card__main">
           <p className="question-card__description">{description}</p>
-          <ChooseAnswer
-            answers={["Answer 1", "Answer 2", "Answer 3", "Answer 4"]}
-          />
+          <ChooseAnswer answers={answers} />
           <AnswerQuestion />
         </main>
       </div>
