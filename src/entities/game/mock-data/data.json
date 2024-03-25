@@ -1,0 +1,6 @@
+{
+  "questionNumber": 1,
+  "points": 10,
+  "description": "What is the capital of France?",
+  "answers": ["Paris", "London", "Berlin"]
+}
