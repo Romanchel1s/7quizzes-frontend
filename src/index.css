@@ -30,4 +30,7 @@
   --header-background-color: white;
   --title-color: #06f;
   --layout-link-color: #393939;
+  --input-border-focus: 1px solid #83b4ff;
+  --input-border-active: 1px solid #83b4ff;
+  --input-border-error: 1px solid #d00000;
 }
