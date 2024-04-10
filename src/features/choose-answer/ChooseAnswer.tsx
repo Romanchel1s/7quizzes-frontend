@@ -5,9 +5,14 @@ import "./ChooseAnswer.css";
 type ChooseAnswerProps = {
   setSelectedAnswer: Dispatch<React.SetStateAction<string>>;
   answers: string[];
+  selectedAnswer: string;
 };
 
-const ChooseAnswer = ({ answers, setSelectedAnswer }: ChooseAnswerProps) => {
+const ChooseAnswer = ({
+  answers,
+  setSelectedAnswer,
+  selectedAnswer,
+}: ChooseAnswerProps) => {
   return (
     <ul className="answer-list">
       {answers.map((answer) => (
@@ -23,7 +28,10 @@ const ChooseAnswer = ({ answers, setSelectedAnswer }: ChooseAnswerProps) => {
                 setSelectedAnswer(e.target.value);
               }}
             />
-            <label htmlFor={answer} className="answer-list__item-label">
+            <label
+              htmlFor={answer}
+              className={`answer-list__item-label ${selectedAnswer === answer ? "selected-label" : ""}`}
+            >
               {answer}
             </label>
           </div>

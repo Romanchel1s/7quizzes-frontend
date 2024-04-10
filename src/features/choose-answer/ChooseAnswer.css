@@ -39,6 +39,10 @@ ul {
   background: var(--answer-button-color-hover);
 }
 
-.answer-list__item-i:focus {
+.selected-label {
+  background: var(--answer-button-color-onclick);
+}
+
+.selected-label:hover {
   background: var(--answer-button-color-onclick);
 }

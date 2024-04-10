@@ -35,6 +35,7 @@ const QuestionCard = ({
           <ChooseAnswer
             setSelectedAnswer={setSelectedAnswer}
             answers={answers}
+            selectedAnswer={selectedAnswer}
           />
           <Button
             className="answer-button"
