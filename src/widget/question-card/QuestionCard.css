@@ -48,3 +48,10 @@
   text-align: left;
   letter-spacing: 0;
 }
+
+.answer-button {
+  margin-top: 35px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 23px;
+}

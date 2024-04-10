@@ -9,10 +9,16 @@ ul {
   max-width: 685px;
 }
 
-.answer-list__item-button {
+.answer-list__item-input {
+  display: none;
+}
+
+.answer-list__item-label {
+  display: inline-block;
   width: 100%;
   max-width: var(--answer-button-width);
-  height: var(--answer-button-height);
+  height: 40px;
+  padding-top: 17px;
   padding-right: 25px;
   padding-left: 25px;
   margin-bottom: 15px;
@@ -23,15 +29,16 @@ ul {
   color: var(--answer-text-color);
   text-align: left;
   letter-spacing: 0;
+  cursor: pointer;
   background: var(--answer-button-color-active);
   border: none;
   border-radius: 10px;
 }
 
-.answer-list__item-button:hover {
+.answer-list__item-label:hover {
   background: var(--answer-button-color-hover);
 }
 
-.answer-list__item-button:focus {
+.answer-list__item-i:focus {
   background: var(--answer-button-color-onclick);
 }

@@ -1,5 +1,7 @@
-import AnswerQuestion from "../../features/answer-question/AnswerQuestion";
+import { useState } from "react";
+
 import ChooseAnswer from "../../features/choose-answer/ChooseAnswer";
+import Button from "../../shared/ui/button/Button";
 
 import "./QuestionCard.css";
 
@@ -10,12 +12,17 @@ type QuestionCardProps = {
   answers: string[];
 };
 
+const handleClick = () => {
+  alert("Answer is accepted");
+};
+
 const QuestionCard = ({
   questionNumber,
   points,
   description,
   answers,
 }: QuestionCardProps) => {
+  const [selectedAnswer, setSelectedAnswer] = useState("");
   return (
     <div className="question-card">
       <div className="question-card__wrapper">
@@ -25,8 +32,17 @@ const QuestionCard = ({
         </header>
         <main className="question-card__main">
           <p className="question-card__description">{description}</p>
-          <ChooseAnswer answers={answers} />
-          <AnswerQuestion />
+          <ChooseAnswer
+            setSelectedAnswer={setSelectedAnswer}
+            answers={answers}
+          />
+          <Button
+            className="answer-button"
+            disabled={!selectedAnswer}
+            onClick={handleClick}
+          >
+            Answer
+          </Button>
         </main>
       </div>
     </div>
