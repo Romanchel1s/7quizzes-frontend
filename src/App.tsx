@@ -13,8 +13,8 @@ function App() {
     <BrowserRouter>
       <Layout>
         <Routes>
-          <Route path="/" element={<GameProcess />} />
-          <Route path="/rules" element={<GameRules />} />
+          <Route path="/" element={<GameRules />} />
+          <Route path="/game" element={<GameProcess />} />
           <Route path="/finish" element={<GameFinish />} />
           <Route path="/signin" element={<SignInCard></SignInCard>} />
         </Routes>

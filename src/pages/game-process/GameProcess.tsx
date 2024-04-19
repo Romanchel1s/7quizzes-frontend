@@ -1,16 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { fetchQuestionData } from "../../entities/game/api/gameApi.mock";
 import QuestionCard from "../../widget/question-card/QuestionCard";
 
+type QuestionData = {
+  questionText: string;
+  questionNumber: number;
+  points: number;
+  answersList: {
+    answerId: string;
+    answerText: string;
+  }[];
+};
+
 const GameProcess = () => {
-  const [questionData, setQuestionData] = useState({
-    questionNumber: 0,
-    points: 0,
-    description:
-      "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat?",
-    answers: ["1", "2", "3"],
-  });
+  const [questionData, setQuestionData] = useState<QuestionData>();
 
   const fetchData = () => {
     fetchQuestionData()
@@ -22,17 +26,50 @@ const GameProcess = () => {
       });
   };
 
-  const useFeature: boolean = import.meta.env.VITE_MOCKED === "true";
-  if (useFeature) {
-    fetchData();
-  }
+  useEffect(() => {
+    const roomId = localStorage.getItem("roomId");
+    const questionId = localStorage.getItem("questionId");
+    const useFeature: boolean = import.meta.env.VITE_MOCKED === "true";
+
+    if (useFeature) {
+      fetchData();
+    } else {
+      fetch(
+        `http://purtov.ws/api/rooms/${roomId}/game/question/${questionId}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      )
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Network response was not ok");
+          }
+          return response.json();
+        })
+        .then((data) => {
+          if (data) {
+            console.log("Ответ сервера:", data);
+            setQuestionData(data);
+          }
+        })
+        .catch((error) => {
+          console.error("Произошла ошибка:", error);
+        });
+    }
+  }, []);
+
   return (
     <>
       <QuestionCard
-        questionNumber={questionData.questionNumber}
-        points={questionData.points}
-        description={questionData.description}
-        answers={questionData.answers}
+        questionNumber={questionData?.questionNumber || 0}
+        points={questionData?.points || 0}
+        description={questionData?.questionText || ""}
+        answers={questionData?.answersList || []}
+        roomId={localStorage.getItem("roomId") || ""}
+        questionId={localStorage.getItem("questionId") || ""}
       />
     </>
   );

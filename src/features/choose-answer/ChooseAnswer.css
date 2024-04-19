@@ -14,6 +14,7 @@ ul {
 }
 
 .answer-list__item-label {
+  position: relative;
   display: inline-block;
   width: 100%;
   max-width: var(--answer-button-width);
@@ -45,4 +46,26 @@ ul {
 
 .selected-label:hover {
   background: var(--answer-button-color-onclick);
+}
+
+.correct-label {
+  background: #ccffe0;
+}
+
+.correct-label:hover {
+  background: #ccffe0;
+}
+
+.incorrect-label {
+  background: #ffd9d9;
+}
+
+.incorrect-label:hover {
+  background: #ffd9d9;
+}
+
+.answer-list__item-icon {
+  position: absolute;
+  top: 15px;
+  right: 30px;
 }
