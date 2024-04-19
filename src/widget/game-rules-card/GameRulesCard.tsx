@@ -24,10 +24,10 @@ const GameRulesCard = () => {
         if (!response.ok) {
           throw new Error("Network response was not ok");
         }
-        console.log(uuid);
         return response.json();
       })
       .then((data) => {
+        console.log(data.questionId);
         localStorage.setItem("questionId", data.questionId.toString());
         localStorage.setItem("roomId", uuid);
       })
@@ -62,8 +62,8 @@ const GameRulesCard = () => {
         className="rule-card--button"
         disabled={false}
         onClick={() => {
-          navigate("/game");
           startGame();
+          navigate("/game");
         }}
       >
         Start

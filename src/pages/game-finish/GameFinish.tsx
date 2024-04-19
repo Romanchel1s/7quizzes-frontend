@@ -1,9 +1,10 @@
 import GameFinishCard from "../../widget/game-finish-card/GameFinishCard";
 
 const GameFinish = () => {
+  const score = localStorage.getItem("finalScore");
   return (
     <>
-      <GameFinishCard score={0}></GameFinishCard>
+      <GameFinishCard score={score?.toString()}></GameFinishCard>
     </>
   );
 };

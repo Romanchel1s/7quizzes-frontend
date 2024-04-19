@@ -5,8 +5,7 @@ import QuestionCard from "../../widget/question-card/QuestionCard";
 
 type QuestionData = {
   questionText: string;
-  questionNumber: number;
-  points: number;
+  questionId: string;
   answersList: {
     answerId: string;
     answerText: string;
@@ -15,6 +14,8 @@ type QuestionData = {
 
 const GameProcess = () => {
   const [questionData, setQuestionData] = useState<QuestionData>();
+  const [questionNumber, setQuestionNumber] = useState(0);
+  const [points, setPoints] = useState(0);
 
   const fetchData = () => {
     fetchQuestionData()
@@ -34,6 +35,7 @@ const GameProcess = () => {
     if (useFeature) {
       fetchData();
     } else {
+      console.log(questionId);
       fetch(
         `http://purtov.ws/api/rooms/${roomId}/game/question/${questionId}`,
         {
@@ -53,6 +55,7 @@ const GameProcess = () => {
           if (data) {
             console.log("Ответ сервера:", data);
             setQuestionData(data);
+            setQuestionNumber(1);
           }
         })
         .catch((error) => {
@@ -64,12 +67,15 @@ const GameProcess = () => {
   return (
     <>
       <QuestionCard
-        questionNumber={questionData?.questionNumber || 0}
-        points={questionData?.points || 0}
+        questionNumber={questionNumber || 0}
+        points={points || 0}
         description={questionData?.questionText || ""}
         answers={questionData?.answersList || []}
         roomId={localStorage.getItem("roomId") || ""}
-        questionId={localStorage.getItem("questionId") || ""}
+        questionId={questionData?.questionId || ""}
+        setQuestionData={setQuestionData}
+        setQuestionNumber={setQuestionNumber}
+        setPoints={setPoints}
       />
     </>
   );

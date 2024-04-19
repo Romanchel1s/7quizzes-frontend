@@ -3,7 +3,7 @@ import Button from "../../shared/ui/button/Button";
 import "./GameFinishCard.css";
 
 type GameFinishProps = {
-  score: number;
+  score: string | undefined;
 };
 
 const GameFinishCard = ({ score }: GameFinishProps) => {
