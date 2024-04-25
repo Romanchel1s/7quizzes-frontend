@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-import CloseEye from "../../assets/close-eye.svg?react";
-import OpenEye from "../../assets/open-eye.svg?react";
+import CloseEye from "src/assets/close-eye.svg?react";
+import OpenEye from "src/assets/open-eye.svg?react";
 
 import "./PasswordInput.css";
 

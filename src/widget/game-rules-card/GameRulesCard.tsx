@@ -2,8 +2,12 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { v4 as uuidv4 } from "uuid";
 
-import Loader from "../../features/loader/Loader";
-import Button from "../../shared/ui/button/Button";
+import {
+  fecthRulesData,
+  fetchFirstQestion,
+} from "src/entities/game/api/gameApi";
+import Loader from "src/features/loader/Loader";
+import Button from "src/shared/ui/button/Button";
 
 import "./GameRulesCard.css";
 
@@ -14,18 +18,7 @@ const GameRulesCard = () => {
   const uuid = uuidv4();
 
   const fetchQuestionId = async () => {
-    await fetch(`http://purtov.ws/api/rooms/${uuid}/game/start`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Network response was not ok");
-        }
-        return response.json();
-      })
+    fetchFirstQestion(uuid)
       .then((data) => {
         console.log(data.questionId);
         localStorage.setItem("questionId", data.questionId.toString());
@@ -42,8 +35,7 @@ const GameRulesCard = () => {
 
   useEffect(() => {
     setLoading(true);
-    fetch("src/entities/rules/mocks/data.json")
-      .then((response) => response.json())
+    fecthRulesData()
       .then((response: { rules: string }) => {
         setRules(response.rules);
       })
@@ -62,8 +54,7 @@ const GameRulesCard = () => {
         className="rule-card--button"
         disabled={false}
         onClick={() => {
-          startGame();
-          navigate("/game");
+          startGame().then(() => navigate("/game"));
         }}
       >
         Start

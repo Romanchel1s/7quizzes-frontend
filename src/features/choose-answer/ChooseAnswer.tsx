@@ -1,7 +1,7 @@
 import { Dispatch } from "react";
 
-import NoIcon from "../../assets/healthicons_no.svg?react";
-import YesIcon from "../../assets/healthicons_yes.svg?react";
+import NoIcon from "src/assets/healthicons_no.svg?react";
+import YesIcon from "src/assets/healthicons_yes.svg?react";
 
 import "./ChooseAnswer.css";
 
@@ -44,24 +44,14 @@ const ChooseAnswer = ({
               ${correctAnswerId === answer.answerId ? "correct-label" : ""} ${selectedAnswer === answer.answerId && correctAnswerId !== answer.answerId && isAnswered ? "incorrect-label" : ""}`}
             >
               {answer.answerText}
-              <NoIcon
-                className="answer-list__item-icon"
-                style={{
-                  display:
-                    selectedAnswer === answer.answerId &&
-                    correctAnswerId !== answer.answerId &&
-                    isAnswered
-                      ? "block"
-                      : "none",
-                }}
-              ></NoIcon>
-              <YesIcon
-                className="answer-list__item-icon"
-                style={{
-                  display:
-                    correctAnswerId === answer.answerId ? "block" : "none",
-                }}
-              ></YesIcon>
+              {selectedAnswer === answer.answerId &&
+              correctAnswerId !== answer.answerId &&
+              isAnswered ? (
+                <NoIcon className="answer-list__item-icon"></NoIcon>
+              ) : null}
+              {correctAnswerId === answer.answerId ? (
+                <YesIcon className="answer-list__item-icon"></YesIcon>
+              ) : null}
             </label>
           </div>
         </li>

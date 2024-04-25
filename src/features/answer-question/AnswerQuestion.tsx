@@ -1,4 +1,4 @@
-import Button from "../../shared/ui/button/Button";
+import Button from "src/shared/ui/button/Button";
 
 import "./AnswerQuestion.css";
 

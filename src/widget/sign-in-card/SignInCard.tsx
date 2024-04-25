@@ -1,5 +1,5 @@
-import PasswordInput from "../../features/passwordinput/PasswordInput";
-import Button from "../../shared/ui/button/Button";
+import PasswordInput from "src/features/passwordinput/PasswordInput";
+import Button from "src/shared/ui/button/Button";
 
 import "./SignInCard.css";
 

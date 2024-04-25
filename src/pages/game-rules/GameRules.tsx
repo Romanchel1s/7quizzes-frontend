@@ -1,4 +1,4 @@
-import GameRulesCard from "../../widget/game-rules-card/GameRulesCard";
+import GameRulesCard from "src/widget/game-rules-card/GameRulesCard";
 
 const GameRules = () => {
   return (

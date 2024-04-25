@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 
-import { fetchQuestionData } from "../../entities/game/api/gameApi.mock";
-import QuestionCard from "../../widget/question-card/QuestionCard";
+import { fetchQuestionDataApi } from "src/entities/game/api/gameApi";
+import { fetchQuestionData } from "src/entities/game/api/gameApi.mock";
+import QuestionCard from "src/widget/question-card/QuestionCard";
 
 type QuestionData = {
   questionText: string;
@@ -35,25 +36,9 @@ const GameProcess = () => {
     if (useFeature) {
       fetchData();
     } else {
-      console.log(questionId);
-      fetch(
-        `http://purtov.ws/api/rooms/${roomId}/game/question/${questionId}`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      )
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error("Network response was not ok");
-          }
-          return response.json();
-        })
+      fetchQuestionDataApi(roomId, questionId)
         .then((data) => {
           if (data) {
-            console.log("Ответ сервера:", data);
             setQuestionData(data);
             setQuestionNumber(1);
           }

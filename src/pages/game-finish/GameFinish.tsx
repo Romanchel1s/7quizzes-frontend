@@ -1,4 +1,4 @@
-import GameFinishCard from "../../widget/game-finish-card/GameFinishCard";
+import GameFinishCard from "src/widget/game-finish-card/GameFinishCard";
 
 const GameFinish = () => {
   const score = localStorage.getItem("finalScore");

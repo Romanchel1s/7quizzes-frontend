@@ -1,8 +1,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import ChooseAnswer from "../../features/choose-answer/ChooseAnswer";
-import Button from "../../shared/ui/button/Button";
+import {
+  fetchQuestionDataApi,
+  postAnswer,
+} from "src/entities/game/api/gameApi";
+import ChooseAnswer from "src/features/choose-answer/ChooseAnswer";
+import Loader from "src/features/loader/Loader";
+import Button from "src/shared/ui/button/Button";
 
 import "./QuestionCard.css";
 
@@ -48,35 +53,12 @@ const QuestionCard = ({
   const [isAnswered, setIsAnswered] = useState(false);
   const [nextQuestionId, setNextQuestionId] = useState("");
   const navigate = useNavigate();
+  const [isLoading, setIsLoading] = useState(false);
 
   const sendAnswer = (roomId: string, questionId: string, answerId: string) => {
-    const url = `http://purtov.ws/api/rooms/${roomId}/game/question/${questionId}/answer`;
-
-    console.log(questionId);
-
-    const data = {
-      answerId: answerId,
-    };
-
-    console.log(data);
-
-    const requestOptions = {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    };
-
-    fetch(url, requestOptions)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Network response was not ok");
-        }
-        return response.json();
-      })
+    setIsLoading(true);
+    postAnswer(roomId, questionId, answerId)
       .then((data) => {
-        console.log("Ответ сервера:", data);
         setCorretAnswerId(data.correctAnswerId);
         setIsAnswered(true);
         setPoints(data.totalScore);
@@ -88,7 +70,8 @@ const QuestionCard = ({
       })
       .catch((error) => {
         console.error("Произошла ошибка:", error);
-      });
+      })
+      .finally(() => setIsLoading(false));
   };
 
   const handleClickFetch = () => {
@@ -100,31 +83,18 @@ const QuestionCard = ({
       localStorage.setItem("finalScore", points.toString());
       navigate("/finish");
     } else {
-      fetch(
-        `http://purtov.ws/api/rooms/${roomId}/game/question/${nextQuestionId}`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      )
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error("Network response was not ok");
-          }
-          return response.json();
-        })
+      setIsLoading(true);
+      fetchQuestionDataApi(roomId, nextQuestionId)
         .then((data) => {
           if (data) {
-            console.log("Ответ сервера:", data);
             setQuestionData(data);
             setQuestionNumber(questionNumber + 1);
           }
         })
         .catch((error) => {
           console.error("Произошла ошибка:", error);
-        });
+        })
+        .finally(() => setIsLoading(false));
     }
   };
 
@@ -135,6 +105,7 @@ const QuestionCard = ({
           <h2 className="question-card__title">Question {questionNumber}</h2>
           <p className="question--card_points">Points: {points}</p>
         </header>
+        {isLoading ? <Loader></Loader> : null}
         <main className="question-card__main">
           <p className="question-card__description">{description}</p>
           <ChooseAnswer
