@@ -1,15 +1,19 @@
 import { useState } from "react";
 
-import CloseEye from "src/assets/close-eye.svg?react";
-import OpenEye from "src/assets/open-eye.svg?react";
+import CloseEye from "../../assets/close-eye.svg?react";
+import OpenEye from "../../assets/open-eye.svg?react";
 
 import "./PasswordInput.css";
 
 type PasswordInputProps = {
+  passwordField: {
+    value: string;
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  };
   className: string;
 };
 
-const PasswordInput = ({ className }: PasswordInputProps) => {
+const PasswordInput = ({ className, passwordField }: PasswordInputProps) => {
   const [showPassword, setShowPassword] = useState(false);
 
   const togglePasswordVisibility = () => {
@@ -27,6 +31,7 @@ const PasswordInput = ({ className }: PasswordInputProps) => {
           id="password"
           className="password-input"
           type={showPassword ? "text" : "password"}
+          {...passwordField}
         />
         <button
           className="password-input__button"
