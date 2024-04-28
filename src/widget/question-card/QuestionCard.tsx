@@ -5,6 +5,7 @@ import {
   fetchQuestionDataApi,
   postAnswer,
 } from "src/entities/game/api/gameApi";
+import { fetchAnswerData } from "src/entities/game/api/gameApi.mock";
 import ChooseAnswer from "src/features/choose-answer/ChooseAnswer";
 import Loader from "src/features/loader/Loader";
 import Button from "src/shared/ui/button/Button";
@@ -54,24 +55,43 @@ const QuestionCard = ({
   const [nextQuestionId, setNextQuestionId] = useState("");
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
+  const useFeature: boolean = import.meta.env.VITE_MOCKED === "true";
 
   const sendAnswer = (roomId: string, questionId: string, answerId: string) => {
     setIsLoading(true);
-    postAnswer(roomId, questionId, answerId)
-      .then((data) => {
-        setCorretAnswerId(data.correctAnswerId);
-        setIsAnswered(true);
-        setPoints(data.totalScore);
-        if (data.nextQuestionId !== null) {
-          setNextQuestionId(data.nextQuestionId);
-        } else {
-          setNextQuestionId("END");
-        }
-      })
-      .catch((error) => {
-        console.error("Произошла ошибка:", error);
-      })
-      .finally(() => setIsLoading(false));
+    if (useFeature) {
+      fetchAnswerData()
+        .then((data) => {
+          setCorretAnswerId(data.correctAnswerId);
+          setIsAnswered(true);
+          setPoints(data.totalScore);
+          if (data.nextQuestionId !== null) {
+            setNextQuestionId(data.nextQuestionId);
+          } else {
+            setNextQuestionId("END");
+          }
+        })
+        .catch((error) => {
+          console.error("Произошла ошибка:", error);
+        })
+        .finally(() => setIsLoading(false));
+    } else {
+      postAnswer(roomId, questionId, answerId)
+        .then((data) => {
+          setCorretAnswerId(data.correctAnswerId);
+          setIsAnswered(true);
+          setPoints(data.totalScore);
+          if (data.nextQuestionId !== null) {
+            setNextQuestionId(data.nextQuestionId);
+          } else {
+            setNextQuestionId("END");
+          }
+        })
+        .catch((error) => {
+          console.error("Произошла ошибка:", error);
+        })
+        .finally(() => setIsLoading(false));
+    }
   };
 
   const handleClickFetch = () => {

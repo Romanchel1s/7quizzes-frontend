@@ -20,7 +20,6 @@ const GameRulesCard = () => {
   const fetchQuestionId = async () => {
     fetchFirstQestion(uuid)
       .then((data) => {
-        console.log(data.questionId);
         localStorage.setItem("questionId", data.questionId.toString());
         localStorage.setItem("roomId", uuid);
       })
