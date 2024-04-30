@@ -1,0 +1,9 @@
+.rule-card--text {
+  margin-bottom: 18px;
+  font-family: var(--main-font);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 23.44px;
+  color: var(--game-rule-text-color);
+  text-align: left;
+}

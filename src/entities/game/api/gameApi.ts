@@ -30,12 +30,6 @@ export const fetchFirstQestion = async (uuid: string | null) => {
   });
 };
 
-export const fecthRulesData = async () => {
-  return fetch("src/entities/rules/mocks/data.json").then((response) =>
-    response.json()
-  );
-};
-
 export const postAnswer = async (
   roomId: string,
   questionId: string,

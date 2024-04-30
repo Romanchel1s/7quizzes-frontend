@@ -1,21 +1,22 @@
 import { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { v4 as uuidv4 } from "uuid";
 
-import {
-  fecthRulesData,
-  fetchFirstQestion,
-} from "src/entities/game/api/gameApi";
+import { fetchFirstQestion } from "src/entities/game/api/gameApi";
+import { getRules } from "src/entities/rules/models/rulesActions";
+import Rules from "src/entities/rules/ui/Rules";
 import Loader from "src/features/loader/Loader";
 import Button from "src/shared/ui/button/Button";
 
 import "./GameRulesCard.css";
 
 const GameRulesCard = () => {
-  const [rules, setRules] = useState<string>("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const uuid = uuidv4();
+  const dispatch = useDispatch();
+  const rule = getRules();
 
   const fetchQuestionId = async () => {
     fetchFirstQestion(uuid)
@@ -34,20 +35,16 @@ const GameRulesCard = () => {
 
   useEffect(() => {
     setLoading(true);
-    fecthRulesData()
-      .then((response: { rules: string }) => {
-        setRules(response.rules);
-      })
-      .catch((error) => console.log(error))
-      .finally(() => setLoading(false));
-  }, []);
+    rule(dispatch);
+    setLoading(false);
+  }, [dispatch, rule]);
 
   return (
     <div className="rule-card">
       {loading ? <Loader></Loader> : null}
       <h1 className="rule-card--title">Game Rules</h1>
       <div className="rule-card--wrapper">
-        <p className="rule-card--text">{rules}</p>
+        <Rules />
       </div>
       <Button
         className="rule-card--button"
