@@ -1,6 +1,10 @@
 import { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
+import RulesModal from "src/features/RulesModal/RulesModal";
+
+import ModalButton from "../modalButton/ModalButton";
+
 import "./Layout.css";
 
 type LayoutProps = {
@@ -15,9 +19,11 @@ const Layout = ({ children }: LayoutProps) => {
         <Link to="/" className="layout__title">
           7 Quizzes
         </Link>
-        <Link to="/rules" className="layout__link">
-          Game rules{" "}
-        </Link>
+        <ModalButton
+          className="layout__link"
+          buttonText="Game rules"
+          modalContent={<RulesModal />}
+        ></ModalButton>
       </header>
       <main>{children}</main>
     </div>
