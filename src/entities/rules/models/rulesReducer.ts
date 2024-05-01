@@ -5,7 +5,7 @@ interface RulesState {
 }
 
 const initialState: RulesState = {
-  rules: "huy",
+  rules: "",
 };
 
 export const rulesReducer = (

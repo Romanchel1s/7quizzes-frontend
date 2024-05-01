@@ -4,13 +4,6 @@ import { fecthRulesData } from "../api/rulesApi";
 
 export const GET_RULES = "GET_RULES";
 
-export const getRulesData = (rules: string) => {
-  return {
-    type: GET_RULES,
-    payload: rules,
-  };
-};
-
 export const getRules = () => {
   return async (dispatch: Dispatch) => {
     try {
