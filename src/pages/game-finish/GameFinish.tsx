@@ -1,10 +1,16 @@
+import { useSelector } from "react-redux";
+
+import { RootState } from "src/app/store";
 import GameFinishCard from "src/widget/game-finish-card/GameFinishCard";
 
+// todo: clear question store
+
 const GameFinish = () => {
-  const score = localStorage.getItem("finalScore");
+  const score = useSelector((state: RootState) => state.questionReducer.score);
+
   return (
     <>
-      <GameFinishCard score={score?.toString()}></GameFinishCard>
+      <GameFinishCard score={score.toString()}></GameFinishCard>
     </>
   );
 };

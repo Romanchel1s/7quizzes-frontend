@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { v4 as uuidv4 } from "uuid";
 
-import { fetchFirstQestion } from "src/entities/game/api/gameApi";
+import { getFirstQuestion } from "src/entities/question/models/questionAction";
 import { getRules } from "src/entities/rules/models/rulesActions";
 import Rules from "src/entities/rules/ui/Rules";
 import Loader from "src/features/loader/Loader";
@@ -14,23 +13,13 @@ import "./GameRulesCard.css";
 const GameRulesCard = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const uuid = uuidv4();
   const dispatch = useDispatch();
   const rule = getRules();
-
-  const fetchQuestionId = async () => {
-    fetchFirstQestion(uuid)
-      .then((data) => {
-        localStorage.setItem("questionId", data.questionId.toString());
-        localStorage.setItem("roomId", uuid);
-      })
-      .catch((error) => {
-        console.error("Произошла ошибка:", error);
-      });
-  };
+  const getQ = getFirstQuestion();
 
   const startGame = async () => {
-    await fetchQuestionId();
+    await getQ(dispatch);
+    navigate("/game");
   };
 
   useEffect(() => {
@@ -50,7 +39,7 @@ const GameRulesCard = () => {
         className="rule-card--button"
         disabled={false}
         onClick={() => {
-          startGame().then(() => navigate("/game"));
+          startGame();
         }}
       >
         Start

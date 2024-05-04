@@ -1,120 +1,74 @@
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
+import { RootState } from "src/app/store";
 import {
-  fetchQuestionDataApi,
-  postAnswer,
-} from "src/entities/game/api/gameApi";
-import { fetchAnswerData } from "src/entities/game/api/gameApi.mock";
+  answerQuestion,
+  getQuestion,
+} from "src/entities/question/models/questionAction";
 import ChooseAnswer from "src/features/choose-answer/ChooseAnswer";
 import Loader from "src/features/loader/Loader";
 import Button from "src/shared/ui/button/Button";
 
 import "./QuestionCard.css";
 
-type QuestionData = {
-  questionText: string;
-  questionId: string;
-  answersList: {
-    answerId: string;
-    answerText: string;
-  }[];
-};
-
 type QuestionCardProps = {
   questionNumber: number;
-  points: number;
+  score: number;
   description: string;
   answers: {
     answerId: string;
     answerText: string;
   }[];
-  roomId: string;
-  questionId: string;
-  setQuestionData: React.Dispatch<
-    React.SetStateAction<QuestionData | undefined>
-  >;
-  setQuestionNumber: React.Dispatch<React.SetStateAction<number>>;
-  setPoints: React.Dispatch<React.SetStateAction<number>>;
 };
 
 const QuestionCard = ({
   questionNumber,
-  points,
+  score,
   description,
   answers,
-  roomId,
-  questionId,
-  setQuestionData,
-  setQuestionNumber,
-  setPoints,
 }: QuestionCardProps) => {
   const [selectedAnswerId, setSelectedAnswerId] = useState("");
-  const [correctAnswerId, setCorretAnswerId] = useState("");
   const [isAnswered, setIsAnswered] = useState(false);
-  const [nextQuestionId, setNextQuestionId] = useState("");
+
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
-  const useFeature: boolean = import.meta.env.VITE_MOCKED === "true";
+  const dispatch = useDispatch();
 
-  const sendAnswer = (roomId: string, questionId: string, answerId: string) => {
+  const questionD = useSelector((state: RootState) => state.questionReducer);
+
+  const sendAnswer = () => {
+    const answerQ = answerQuestion(
+      questionD.roomId,
+      questionD.questionId,
+      selectedAnswerId
+    );
     setIsLoading(true);
-    if (useFeature) {
-      fetchAnswerData()
-        .then((data) => {
-          setCorretAnswerId(data.correctAnswerId);
-          setIsAnswered(true);
-          setPoints(data.totalScore);
-          if (data.nextQuestionId !== null) {
-            setNextQuestionId(data.nextQuestionId);
-          } else {
-            setNextQuestionId("END");
-          }
-        })
-        .catch((error) => {
-          console.error("Произошла ошибка:", error);
-        })
-        .finally(() => setIsLoading(false));
-    } else {
-      postAnswer(roomId, questionId, answerId)
-        .then((data) => {
-          setCorretAnswerId(data.correctAnswerId);
-          setIsAnswered(true);
-          setPoints(data.totalScore);
-          if (data.nextQuestionId !== null) {
-            setNextQuestionId(data.nextQuestionId);
-          } else {
-            setNextQuestionId("END");
-          }
-        })
-        .catch((error) => {
-          console.error("Произошла ошибка:", error);
-        })
-        .finally(() => setIsLoading(false));
-    }
+    answerQ(dispatch);
+    setIsAnswered(true);
+    setIsLoading(false);
+    console.log(questionD);
   };
 
   const handleClickFetch = () => {
-    sendAnswer(roomId, questionId, selectedAnswerId);
+    sendAnswer();
   };
 
   const handleClick = () => {
-    if (nextQuestionId === "END") {
-      localStorage.setItem("finalScore", points.toString());
+    const getQ = getQuestion(
+      questionD.roomId,
+      questionD.questionId,
+      questionD.questionNumber
+    );
+    if (questionD.questionId == null) {
       navigate("/finish");
     } else {
       setIsLoading(true);
-      fetchQuestionDataApi(roomId, nextQuestionId)
-        .then((data) => {
-          if (data) {
-            setQuestionData(data);
-            setQuestionNumber(questionNumber + 1);
-          }
-        })
-        .catch((error) => {
-          console.error("Произошла ошибка:", error);
-        })
-        .finally(() => setIsLoading(false));
+      getQ(dispatch);
+      setIsAnswered(false);
+      setIsLoading(false);
+      console.log(questionD);
     }
   };
 
@@ -123,7 +77,7 @@ const QuestionCard = ({
       <div className="question-card__wrapper">
         <header className="question-card__header">
           <h2 className="question-card__title">Question {questionNumber}</h2>
-          <p className="question--card_points">Points: {points}</p>
+          <p className="question--card_points">Points: {score}</p>
         </header>
         {isLoading ? <Loader></Loader> : null}
         <main className="question-card__main">
@@ -132,7 +86,7 @@ const QuestionCard = ({
             setSelectedAnswerId={setSelectedAnswerId}
             answers={answers}
             selectedAnswer={selectedAnswerId}
-            correctAnswerId={correctAnswerId}
+            correctAnswerId={questionD.correctAnswerId}
             isAnswered={isAnswered}
           />
           <Button
