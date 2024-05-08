@@ -48,7 +48,6 @@ const QuestionCard = ({
     answerQ(dispatch);
     setIsAnswered(true);
     setIsLoading(false);
-    console.log(questionD);
   };
 
   const handleClickFetch = () => {
@@ -68,10 +67,8 @@ const QuestionCard = ({
       getQ(dispatch);
       setIsAnswered(false);
       setIsLoading(false);
-      console.log(questionD);
     }
   };
-
   return (
     <div className="question-card">
       <div className="question-card__wrapper">

@@ -20,7 +20,6 @@ const SignInCard = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log(emailField.value, passwordField.value);
   };
 
   return (

@@ -30,7 +30,7 @@ const GameRulesCard = () => {
 
   return (
     <div className="rule-card">
-      {loading ? <Loader></Loader> : null}
+      {loading ? <Loader /> : null}
       <h1 className="rule-card--title">Game Rules</h1>
       <div className="rule-card--wrapper">
         <Rules />

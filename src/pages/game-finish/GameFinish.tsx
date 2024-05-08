@@ -10,7 +10,7 @@ const GameFinish = () => {
 
   return (
     <>
-      <GameFinishCard score={score.toString()}></GameFinishCard>
+      <GameFinishCard score={score}></GameFinishCard>
     </>
   );
 };

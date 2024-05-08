@@ -7,7 +7,7 @@ import Button from "src/shared/ui/button/Button";
 import "./GameFinishCard.css";
 
 type GameFinishProps = {
-  score: string | undefined;
+  score: number;
 };
 
 const GameFinishCard = ({ score }: GameFinishProps) => {
@@ -18,7 +18,6 @@ const GameFinishCard = ({ score }: GameFinishProps) => {
   const onClick = async () => {
     await clear(dispatch);
     navigate("/");
-    console.log("clear");
   };
   return (
     <div className="game-finish-card">

@@ -40,7 +40,6 @@ export const getFirstQuestion = () => {
           questionText: questionData.questionText,
           answersList: questionData.answersList,
         });
-        console.log(data);
       }
     } catch (error) {
       console.error("Ошибка при получении правил:", error);
@@ -101,12 +100,10 @@ export const answerQuestion = (
           type: ANSWER_QUESTION,
           correctAnswerId: data.correctAnswerId,
           questionId: data.nextQuestionId,
-          totalScore: data.totalScore,
+          score: data.totalScore,
         });
       } else {
         const answerData = await postAnswer(roomId, questionId, answerId);
-        console.log(answerData);
-        console.log(answerData.totalScore);
         dispatch({
           type: ANSWER_QUESTION,
           correctAnswerId: answerData.correctAnswerId,
