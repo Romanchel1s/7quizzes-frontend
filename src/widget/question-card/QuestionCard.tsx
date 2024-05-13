@@ -37,12 +37,14 @@ const QuestionCard = ({
   const dispatch = useDispatch();
 
   const questionD = useSelector((state: RootState) => state.questionReducer);
+  const roomR = useSelector((state: RootState) => state.roomReducer);
 
   const sendAnswer = () => {
     const answerQ = answerQuestion(
       questionD.roomId,
       questionD.questionId,
-      selectedAnswerId
+      selectedAnswerId,
+      roomR.playerId
     );
     setIsLoading(true);
     answerQ(dispatch);

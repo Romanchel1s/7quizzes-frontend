@@ -1,5 +1,4 @@
 import { Dispatch } from "redux";
-import { v4 as uuidv4 } from "uuid";
 
 import {
   fetchFirstQestion,
@@ -18,31 +17,34 @@ export const CLEAR_QUESTION = "CLEAR_QUESTIOn";
 const useFeature: boolean = import.meta.env.VITE_MOCKED === "true";
 
 export const getFirstQuestion = () => {
-  const uuid = uuidv4();
-  return async (dispatch: Dispatch) => {
+  return async (dispatch: Dispatch, roomID: string, playerId: string) => {
     try {
       if (useFeature) {
         const questionData = await fetchQuestionData();
         dispatch({
           type: SET_FIRST_QUESTION,
           questionId: questionData.questionId,
-          roomId: uuid,
+          roomId: roomID,
           questionText: questionData.questionText,
           answersList: questionData.answersList,
         });
       } else {
-        const data = await fetchFirstQestion(uuid);
-        const questionData = await fetchQuestionDataApi(uuid, data.questionId);
+        const data = await fetchFirstQestion(roomID, playerId);
+        const questionData = await fetchQuestionDataApi(
+          roomID,
+          data.questionId
+        );
         dispatch({
           type: SET_FIRST_QUESTION,
           questionId: questionData.questionId,
-          roomId: uuid,
+          roomId: roomID,
           questionText: questionData.questionText,
           answersList: questionData.answersList,
         });
       }
     } catch (error) {
-      console.error("Ошибка при получении правил:", error);
+      console.error("Error:", error);
+      throw error;
     }
   };
 };
@@ -61,7 +63,8 @@ export const clearQuestionData = () => {
         score: 0,
       });
     } catch (error) {
-      console.error("Ошибка при очистки правил:", error);
+      console.error("Error", error);
+      throw error;
     }
   };
 };
@@ -82,7 +85,8 @@ export const getQuestion = (
         questionNumber: questionNumber + 1,
       });
     } catch (error) {
-      console.error("Ошибка при получении правил:", error);
+      console.error("Error", error);
+      throw error;
     }
   };
 };
@@ -90,7 +94,8 @@ export const getQuestion = (
 export const answerQuestion = (
   roomId: string,
   questionId: string,
-  answerId: string
+  answerId: string,
+  playerId: string
 ) => {
   return async (dispatch: Dispatch) => {
     try {
@@ -103,16 +108,22 @@ export const answerQuestion = (
           score: data.totalScore,
         });
       } else {
-        const answerData = await postAnswer(roomId, questionId, answerId);
+        const answerData = await postAnswer(
+          roomId,
+          questionId,
+          answerId,
+          playerId
+        );
         dispatch({
           type: ANSWER_QUESTION,
           correctAnswerId: answerData.correctAnswerId,
-          questionId: answerData.nextQuestionId,
+          questionId: answerData.questionId,
           score: answerData.totalScore,
         });
       }
     } catch (error) {
-      console.error("Ошибка при получении правил:", error);
+      console.error("Error", error);
+      throw error;
     }
   };
 };

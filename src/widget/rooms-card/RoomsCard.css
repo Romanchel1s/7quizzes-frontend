@@ -1,0 +1,57 @@
+.answer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 760px;
+  margin-top: 156px;
+  background-color: var(--question-card-background-color);
+  border-radius: 20px;
+}
+
+.answer-card--title {
+  margin-top: 60px;
+  font-family: var(--main-font);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 37.5px;
+  text-align: left;
+}
+
+.answer-card--text {
+  margin-top: 20px;
+  font-family: var(--main-font);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 23.44px;
+  text-align: center;
+}
+
+.answer-card--list {
+  margin: 50px;
+}
+
+.answer-card__button {
+  width: 320px;
+  height: 55px;
+  margin-bottom: 15px;
+  font-family: var(--main-font);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 23.44px;
+  color: #06f;
+  text-align: center;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #06f;
+  border-radius: 10px;
+}
+
+.answer-card__button:hover {
+  background: #edf4ff;
+}
+
+.answer-card__button:active {
+  background: #d3e4ff;
+}

@@ -1,0 +1,49 @@
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
+import { RootState } from "src/app/store";
+import { getRooms, setCurrentRoom } from "src/entities/room/models/roomAction";
+
+import "./RoomsCard.css";
+
+const RoomsCard = () => {
+  const dispatch = useDispatch();
+  const getRoom = getRooms();
+  const navigate = useNavigate();
+  const setRoom = setCurrentRoom();
+  const rooms = useSelector((state: RootState) => state.roomReducer);
+
+  useEffect(() => {
+    getRoom(dispatch);
+  }, [dispatch, getRoom]);
+
+  return (
+    <div className="answer-card">
+      <h1 className="answer-card--title">Game rooms</h1>
+      <p className="answer-card--text">
+        You can join any room or{" "}
+        <a href="/create">
+          create <br /> your own room
+        </a>
+      </p>
+      <ul className="answer-card--list">
+        {rooms.rooms.map((answer) => (
+          <li key={answer.roomId} className="answer-card__item">
+            <button
+              className="answer-card__button"
+              onClick={() => {
+                setRoom(dispatch, answer.roomId);
+                navigate("/rules");
+              }}
+            >
+              {answer.roomName}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+export default RoomsCard;

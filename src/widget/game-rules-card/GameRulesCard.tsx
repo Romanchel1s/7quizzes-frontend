@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
+import { RootState } from "src/app/store";
 import { getFirstQuestion } from "src/entities/question/models/questionAction";
 import { getRules } from "src/entities/rules/models/rulesActions";
 import Rules from "src/entities/rules/ui/Rules";
@@ -16,10 +17,17 @@ const GameRulesCard = () => {
   const dispatch = useDispatch();
   const rule = getRules();
   const getQ = getFirstQuestion();
+  const roomR = useSelector((state: RootState) => state.roomReducer);
+  const roomId = roomR.currentRoomId;
+  const playerId = roomR.playerId;
 
   const startGame = async () => {
-    await getQ(dispatch);
-    navigate("/game");
+    try {
+      await getQ(dispatch, roomId, playerId);
+      navigate("/game");
+    } catch (error) {
+      console.error("Ошибка при запуске игры:", error);
+    }
   };
 
   useEffect(() => {
