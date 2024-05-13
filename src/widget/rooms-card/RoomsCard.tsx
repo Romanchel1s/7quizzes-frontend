@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 import { RootState } from "src/app/store";
 import { getRooms, setCurrentRoom } from "src/entities/room/models/roomAction";
+import { getRules } from "src/entities/rules/models/rulesActions";
 
 import "./RoomsCard.css";
 
@@ -12,11 +13,13 @@ const RoomsCard = () => {
   const getRoom = getRooms();
   const navigate = useNavigate();
   const setRoom = setCurrentRoom();
+  const rule = getRules();
   const rooms = useSelector((state: RootState) => state.roomReducer);
 
   useEffect(() => {
     getRoom(dispatch);
-  }, [dispatch, getRoom]);
+    rule(dispatch);
+  }, [dispatch, getRoom, rule]);
 
   return (
     <div className="answer-card">
