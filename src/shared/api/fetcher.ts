@@ -25,7 +25,7 @@ export const get = async (url: string) => {
 export const post = async (url: string, data: unknown) => {
   const token = localStorage.getItem("token");
   if (!token) {
-    throw new Error("Токен не найден в localStorage");
+    throw new Error("Токен не найден в localStoragа");
   }
   return fetch(url, {
     method: "POST",
