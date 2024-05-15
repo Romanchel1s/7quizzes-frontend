@@ -13,7 +13,7 @@ import {
 export const SET_FIRST_QUESTION = "SET_FIRST_QUESTION";
 export const ANSWER_QUESTION = "ANSWER_QUESTION";
 export const SET_QUESTION = "SET_QUESTION";
-export const CLEAR_QUESTION = "CLEAR_QUESTIOn";
+export const CLEAR_QUESTION = "CLEAR_QUESTION";
 const useFeature: boolean = import.meta.env.VITE_MOCKED === "true";
 
 export const getFirstQuestion = () => {

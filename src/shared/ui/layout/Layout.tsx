@@ -24,6 +24,9 @@ const Layout = ({ children }: LayoutProps) => {
           buttonText="Game rules"
           modalContent={<RulesModal />}
         ></ModalButton>
+        <Link to="/signin" className="layout__link">
+          Sign in
+        </Link>
       </header>
       <main>{children}</main>
     </div>

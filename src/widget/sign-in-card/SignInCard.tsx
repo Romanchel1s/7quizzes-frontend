@@ -1,4 +1,8 @@
 import { useCallback, useState } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
+import { setAuthorized } from "src/entities/user/ models/userAction";
 
 import PasswordInput from "../../features/passwordinput/PasswordInput";
 import Button from "../../shared/ui/button/Button";
@@ -17,9 +21,15 @@ const useFormField = (initialValue: string = "") => {
 const SignInCard = () => {
   const emailField = useFormField();
   const passwordField = useFormField();
+  const dispatch = useDispatch();
+  const authorized = setAuthorized();
+  const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    console.log("Yes");
+    await authorized(dispatch, emailField.value, passwordField.value); // Передаем email и password, а не emailField.value и passwordField.value
+    navigate("/");
   };
 
   return (

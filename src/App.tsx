@@ -1,5 +1,7 @@
+import { useSelector } from "react-redux";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
+import { RootState } from "./app/store";
 import GameFinish from "./pages/game-finish/GameFinish";
 import GameProcess from "./pages/game-process/GameProcess";
 import GameRules from "./pages/game-rules/GameRules";
@@ -11,16 +13,39 @@ import SignInCard from "./widget/sign-in-card/SignInCard";
 import "./App.css";
 
 function App() {
+  const isAuthorized = useSelector(
+    (state: RootState) => state.userReducer.authorized
+  );
+  console.log(isAuthorized);
+
   return (
     <BrowserRouter>
       <Layout>
         <Routes>
-          <Route path="/rules" element={<GameRules />} />
-          <Route path="/create" element={<CreateRoomCard />} />
-          <Route path="/" element={<RoomsCard />} />
-          <Route path="/game" element={<GameProcess />} />
-          <Route path="/finish" element={<GameFinish />} />
-          <Route path="/signin" element={<SignInCard></SignInCard>} />
+          <Route
+            path="/rules"
+            element={isAuthorized ? <GameRules /> : <SignInCard />}
+          />
+          <Route
+            path="/create"
+            element={isAuthorized ? <CreateRoomCard /> : <SignInCard />}
+          />
+          <Route
+            path="/"
+            element={isAuthorized ? <RoomsCard /> : <SignInCard />}
+          />
+          <Route
+            path="/game"
+            element={isAuthorized ? <GameProcess /> : <SignInCard />}
+          />
+          <Route
+            path="/finish"
+            element={isAuthorized ? <GameFinish /> : <SignInCard />}
+          />
+          <Route
+            path="/signin"
+            element={isAuthorized ? <RoomsCard /> : <SignInCard />}
+          />
         </Routes>
       </Layout>
     </BrowserRouter>
