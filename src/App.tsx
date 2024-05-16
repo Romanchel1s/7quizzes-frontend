@@ -16,7 +16,6 @@ function App() {
   const isAuthorized = useSelector(
     (state: RootState) => state.userReducer.authorized
   );
-  console.log(isAuthorized);
 
   return (
     <BrowserRouter>
