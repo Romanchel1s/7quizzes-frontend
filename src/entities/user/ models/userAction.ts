@@ -6,6 +6,7 @@ const url = import.meta.env.VITE_URL;
 export const SET_AUTHORIZED = "SET_AUTHORIZED";
 
 export const setAuthorized = () => {
+  console.log("yes");
   return async (dispatch: Dispatch, email: string, password: string) => {
     try {
       const data = {

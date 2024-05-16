@@ -1,3 +1,6 @@
+/* eslint-disable jsx-a11y/no-static-element-interactions */
+/* eslint-disable jsx-a11y/click-events-have-key-events */
+/* eslint-disable jsx-a11y/anchor-is-valid */
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -22,12 +25,17 @@ const RoomsCard = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const handleNavigate = () => {
+    // Ваш код обработчика события
+    navigate("/create");
+  };
+
   return (
     <div className="answer-card">
       <h1 className="answer-card--title">Game rooms</h1>
       <p className="answer-card--text">
         You can join any room or{" "}
-        <a href="/create">
+        <a className="answer-card--link" onClick={handleNavigate}>
           create <br /> your own room
         </a>
       </p>

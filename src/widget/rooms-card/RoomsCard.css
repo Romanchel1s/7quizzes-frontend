@@ -28,6 +28,12 @@
   text-align: center;
 }
 
+.answer-card--link {
+  color: #06f;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .answer-card--list {
   margin: 50px;
 }
