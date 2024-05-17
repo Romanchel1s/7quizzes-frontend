@@ -5,7 +5,8 @@ import {
 } from "redux";
 import { thunk } from "redux-thunk";
 
-import questionReducer from "src/entities/question/models/questionReducer";
+import { errorReducer } from "src/entities/errors/models/errorReducer";
+import { questionReducer } from "src/entities/question/models/questionReducer";
 import { roomReducer } from "src/entities/room/models/roomReducer";
 import { rulesReducer } from "src/entities/rules/models/rulesReducer";
 import { userReducer } from "src/entities/user/ models/userReducer";
@@ -15,6 +16,7 @@ const rootReducer = combineReducers({
   rulesReducer: rulesReducer,
   questionReducer: questionReducer,
   userReducer: userReducer,
+  errorReducer: errorReducer,
 });
 
 export const store = createStore(rootReducer, {}, applyMiddleware(thunk));

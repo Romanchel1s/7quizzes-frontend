@@ -1,7 +1,9 @@
 import { useCallback, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 
+import { RootState } from "src/app/store";
+import { clearError, setError } from "src/entities/errors/models/errorAction";
 import { setAuthorized } from "src/entities/user/ models/userAction";
 
 import PasswordInput from "../../features/passwordinput/PasswordInput";
@@ -13,7 +15,7 @@ const SignInCard = () => {
   const useFormField = (initialValue: string = "") => {
     const [value, setValue] = useState(initialValue);
     const onChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-      setFormError("");
+      clear(dispatch);
       setValue(e.target.value);
     }, []);
     return { value, onChange };
@@ -24,7 +26,12 @@ const SignInCard = () => {
   const dispatch = useDispatch();
   const authorized = setAuthorized();
   const navigate = useNavigate();
-  const [formError, setFormError] = useState("");
+
+  const errorText = useSelector(
+    (state: RootState) => state.errorReducer
+  ).errorText;
+  const errorSet = setError();
+  const clear = clearError();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,24 +44,7 @@ const SignInCard = () => {
     } catch (error: unknown) {
       const unknownError = error as { message: string };
       const statusCode = parseInt(unknownError.message, 10);
-      if (statusCode) {
-        switch (statusCode) {
-          case 400:
-            setFormError("Incorrect data");
-            break;
-          case 404:
-            setFormError("Invalid login or password");
-            break;
-          case 500:
-            setFormError("Server is unavailable");
-            break;
-          default:
-            setFormError("An error occurred");
-            break;
-        }
-      } else {
-        setFormError;
-      }
+      errorSet(dispatch, statusCode);
     }
   };
 
@@ -66,17 +56,17 @@ const SignInCard = () => {
           Email
         </label>
         <input
-          className={`sign-in-card--input ${formError ? "error" : ""}`}
+          className={`sign-in-card--input ${errorText ? "error" : ""}`}
           type="email"
           {...emailField}
         />
       </div>
       <PasswordInput
         className="sign-in-card--password"
-        formError={formError}
+        formError={errorText}
         passwordField={passwordField}
       ></PasswordInput>
-      {formError ? <p className="sign-in-card--error">{formError}</p> : null}
+      {errorText ? <p className="sign-in-card--error">{errorText}</p> : null}
       <Button
         className="sign-in-card--button"
         type={"submit"}

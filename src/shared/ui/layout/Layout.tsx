@@ -33,12 +33,18 @@ const Layout = ({ children }: LayoutProps) => {
           buttonText="Game rules"
           modalContent={<RulesModal />}
         ></ModalButton>
-        {userName ? (
-          <button className="layout__logout" onClick={onClick}>
-            {userName}
-            <Logout className="layout__logout-icon" />
-          </button>
-        ) : null}
+        <button
+          className="layout__logout"
+          style={userName ? {} : { display: "none" }}
+          onClick={onClick}
+        >
+          {userName}
+        </button>
+        <Logout
+          className="layout__logout-icon"
+          style={userName ? {} : { display: "none" }}
+          onClick={onClick}
+        />
       </header>
       <main>{children}</main>
     </div>
