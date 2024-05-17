@@ -11,9 +11,14 @@ type PasswordInputProps = {
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   };
   className: string;
+  formError: string;
 };
 
-const PasswordInput = ({ className, passwordField }: PasswordInputProps) => {
+const PasswordInput = ({
+  className,
+  passwordField,
+  formError,
+}: PasswordInputProps) => {
   const [showPassword, setShowPassword] = useState(false);
 
   const togglePasswordVisibility = () => {
@@ -29,7 +34,7 @@ const PasswordInput = ({ className, passwordField }: PasswordInputProps) => {
         <input
           style={showPassword ? { fontSize: "18px" } : { fontSize: "30px" }}
           id="password"
-          className="password-input"
+          className={`password-input ${formError ? "error" : ""}`}
           type={showPassword ? "text" : "password"}
           {...passwordField}
         />

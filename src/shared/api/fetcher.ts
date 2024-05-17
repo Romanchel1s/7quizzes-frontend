@@ -46,3 +46,18 @@ export const post = async (url: string, data: unknown) => {
       throw error;
     });
 };
+
+export const postWithoutToken = async (url: string, data: unknown) => {
+  return fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  }).then((response) => {
+    if (!response.ok) {
+      throw new Error(`${response.status}`);
+    }
+    return response.json();
+  });
+};
