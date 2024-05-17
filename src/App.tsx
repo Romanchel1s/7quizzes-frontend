@@ -9,6 +9,7 @@ import Layout from "./shared/ui/layout/Layout";
 import CreateRoomCard from "./widget/create-room-card/CreateRoomCard";
 import RoomsCard from "./widget/rooms-card/RoomsCard";
 import SignInCard from "./widget/sign-in-card/SignInCard";
+import SignUpCard from "./widget/sign-up-card/SignUpCard";
 
 import "./App.css";
 
@@ -44,6 +45,10 @@ function App() {
           <Route
             path="/signin"
             element={isAuthorized ? <RoomsCard /> : <SignInCard />}
+          />
+          <Route
+            path="/signup"
+            element={isAuthorized ? <RoomsCard /> : <SignUpCard />}
           />
         </Routes>
       </Layout>

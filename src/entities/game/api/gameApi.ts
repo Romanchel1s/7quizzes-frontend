@@ -1,4 +1,4 @@
-import { get, post } from "src/shared/api/fetcher";
+import { get, post, postWithoutResponse } from "src/shared/api/fetcher";
 
 const url = import.meta.env.VITE_URL;
 
@@ -35,4 +35,13 @@ export const postAnswer = async (
     `${url}/api/rooms/${roomId}/game/question/${questionId}/answer`,
     data
   );
+};
+
+export const signUp = async (email: string, password: string, name: string) => {
+  const data = {
+    email: email,
+    name: name,
+    password: password,
+  };
+  return postWithoutResponse(`${url}/api/signup`, data);
 };
