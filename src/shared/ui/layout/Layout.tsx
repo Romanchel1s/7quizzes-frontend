@@ -1,6 +1,9 @@
 import { ReactNode } from "react";
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
+import { RootState } from "src/app/store";
+import Logout from "src/assets/logout_button.svg?react";
 import RulesModal from "src/features/RulesModal/RulesModal";
 
 import ModalButton from "../modalButton/ModalButton";
@@ -9,10 +12,16 @@ import "./Layout.css";
 
 type LayoutProps = {
   children?: ReactNode;
-  onClick?: () => void;
 };
 
 const Layout = ({ children }: LayoutProps) => {
+  const userName = useSelector(
+    (state: RootState) => state.userReducer
+  ).userName;
+  const onClick = () => {
+    localStorage.removeItem("token");
+    window.location.reload();
+  };
   return (
     <div className="layout__wrapper">
       <header className="layout__header">
@@ -24,9 +33,12 @@ const Layout = ({ children }: LayoutProps) => {
           buttonText="Game rules"
           modalContent={<RulesModal />}
         ></ModalButton>
-        <Link to="/signin" className="layout__link">
-          Sign in
-        </Link>
+        {userName ? (
+          <button className="layout__logout" onClick={onClick}>
+            {userName}
+            <Logout className="layout__logout-icon" />
+          </button>
+        ) : null}
       </header>
       <main>{children}</main>
     </div>

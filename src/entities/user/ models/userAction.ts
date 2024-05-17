@@ -1,6 +1,6 @@
 import { Dispatch } from "redux";
 
-import { postWithoutToken } from "src/shared/api/fetcher";
+import { get, postWithoutToken } from "src/shared/api/fetcher";
 
 const url = import.meta.env.VITE_URL;
 export const SET_AUTHORIZED = "SET_AUTHORIZED";
@@ -15,9 +15,12 @@ export const setAuthorized = () => {
 
     localStorage.setItem("token", response.accessToken);
 
+    const userResponse = await get(`${url}/api/whoami`);
+
     dispatch({
       type: SET_AUTHORIZED,
       authorized: true,
+      userName: userResponse.name,
     });
   };
 };

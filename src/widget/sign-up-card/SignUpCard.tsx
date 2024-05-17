@@ -94,9 +94,9 @@ const SignUpCard = () => {
       >
         Continue
       </Button>
-      <p className="sign-in-card--describe">Don’t have an account yet?</p>
-      <Link className="sign-in-card--link" to="/signup">
-        Register instead
+      <p className="sign-in-card--describe">Already have an account?</p>
+      <Link className="sign-in-card--link" to="/signin">
+        Sign in
       </Link>
     </form>
   );
