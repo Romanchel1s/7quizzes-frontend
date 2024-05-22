@@ -33,9 +33,6 @@ const SignUpCard = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-  };
-
-  const onClick = async () => {
     try {
       await signUp(emailField.value, passwordField.value, nameField.value);
       navigate("/signin");
@@ -85,7 +82,6 @@ const SignUpCard = () => {
             ? true
             : false
         }
-        onClick={onClick}
       >
         Continue
       </Button>

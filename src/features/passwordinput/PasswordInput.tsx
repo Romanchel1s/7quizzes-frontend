@@ -41,6 +41,7 @@ const PasswordInput = ({
         <button
           className="password-input__button"
           onClick={togglePasswordVisibility}
+          type="button"
         >
           {showPassword ? <OpenEye /> : <CloseEye />}
         </button>

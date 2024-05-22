@@ -35,9 +35,6 @@ const SignInCard = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-  };
-
-  const onClick = async () => {
     try {
       await authorized(dispatch, emailField.value, passwordField.value);
       navigate("/");
@@ -67,12 +64,7 @@ const SignInCard = () => {
         passwordField={passwordField}
       ></PasswordInput>
       {errorText ? <p className="sign-in-card--error">{errorText}</p> : null}
-      <Button
-        className="sign-in-card--button"
-        type={"submit"}
-        disabled={false}
-        onClick={onClick}
-      >
+      <Button className="sign-in-card--button" type={"submit"} disabled={false}>
         Continue
       </Button>
       <p className="sign-in-card--describe">Don’t have an account yet?</p>

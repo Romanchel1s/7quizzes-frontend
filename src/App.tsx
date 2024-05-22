@@ -1,7 +1,7 @@
-import { useSelector } from "react-redux";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-import { RootState } from "./app/store";
+import ProtectedRoute from "./features/protected-route/ProtectedRoute";
+import PublicRoute from "./features/public-route/PublicRoute";
 import GameFinish from "./pages/game-finish/GameFinish";
 import GameProcess from "./pages/game-process/GameProcess";
 import GameRules from "./pages/game-rules/GameRules";
@@ -14,41 +14,38 @@ import SignUpCard from "./widget/sign-up-card/SignUpCard";
 import "./App.css";
 
 function App() {
-  const isAuthorized = useSelector(
-    (state: RootState) => state.userReducer.authorized
-  );
-
   return (
     <BrowserRouter>
       <Layout>
         <Routes>
           <Route
+            path="/signup"
+            element={<PublicRoute element={<SignUpCard />} />}
+          />
+
+          <Route
+            path="/signin"
+            element={<PublicRoute element={<SignInCard />} />}
+          />
+          <Route
             path="/rules"
-            element={isAuthorized ? <GameRules /> : <SignInCard />}
+            element={<ProtectedRoute element={<GameRules />} />}
           />
           <Route
             path="/create"
-            element={isAuthorized ? <CreateRoomCard /> : <SignInCard />}
+            element={<ProtectedRoute element={<CreateRoomCard />} />}
           />
           <Route
             path="/"
-            element={isAuthorized ? <RoomsCard /> : <SignInCard />}
+            element={<ProtectedRoute element={<RoomsCard />} />}
           />
           <Route
             path="/game"
-            element={isAuthorized ? <GameProcess /> : <SignInCard />}
+            element={<ProtectedRoute element={<GameProcess />} />}
           />
           <Route
             path="/finish"
-            element={isAuthorized ? <GameFinish /> : <SignInCard />}
-          />
-          <Route
-            path="/signin"
-            element={isAuthorized ? <RoomsCard /> : <SignInCard />}
-          />
-          <Route
-            path="/signup"
-            element={isAuthorized ? <RoomsCard /> : <SignUpCard />}
+            element={<ProtectedRoute element={<GameFinish />} />}
           />
         </Routes>
       </Layout>
