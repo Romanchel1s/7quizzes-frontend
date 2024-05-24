@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -26,6 +27,7 @@ const SignUpCard = () => {
   const navigate = useNavigate();
   const errorSet = setError();
   const clear = clearError();
+  const { t } = useTranslation();
 
   const errorText = useSelector(
     (state: RootState) => state.errorReducer
@@ -45,7 +47,7 @@ const SignUpCard = () => {
 
   return (
     <form onSubmit={handleSubmit} className="sign-in-card">
-      <h1 className="sign-in-card--title">Registration</h1>
+      <h1 className="sign-in-card--title">{t("Registration")}</h1>
       <div className="sign-in-card--wrapper">
         <label className="sign-in-card--label" htmlFor="text">
           Name
@@ -83,11 +85,11 @@ const SignUpCard = () => {
             : false
         }
       >
-        Continue
+        {t("Continue")}
       </Button>
-      <p className="sign-in-card--describe">Already have an account?</p>
+      <p className="sign-in-card--describe">{t("Already have an account?")}</p>
       <Link className="sign-in-card--link" to="/signin">
-        Sign in
+        {t("Sign in")}
       </Link>
     </form>
   );

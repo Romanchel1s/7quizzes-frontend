@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
@@ -26,6 +27,7 @@ const useFormField = (initialValue: string = "") => {
 
 const CreateRoomCard = () => {
   const roomField = useFormField();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const playerId = useSelector(
     (state: RootState) => state.roomReducer
@@ -45,10 +47,10 @@ const CreateRoomCard = () => {
       <button className="modal-close" onClick={onClick}>
         <CloseCross></CloseCross>
       </button>
-      <h1 className="create-room-card--title">Create room</h1>
+      <h1 className="create-room-card--title">{t("Create room")}</h1>
 
       <label className="create-room-card--label" htmlFor="email">
-        Room name
+        {t("Room name")}
       </label>
       <input className="create-room-card--input" type="text" {...roomField} />
       <Button
@@ -56,7 +58,7 @@ const CreateRoomCard = () => {
         type={"submit"}
         disabled={roomField.isEmpty ? true : false}
       >
-        Continue
+        {t("Continue")}
       </Button>
     </form>
   );

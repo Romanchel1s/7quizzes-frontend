@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
@@ -13,6 +14,7 @@ import "./GameRulesCard.css";
 
 const GameRulesCard = () => {
   const [loading, setLoading] = useState(false);
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const rule = getRules();
@@ -39,7 +41,7 @@ const GameRulesCard = () => {
   return (
     <div className="rule-card">
       {loading ? <Loader /> : null}
-      <h1 className="rule-card--title">Game Rules</h1>
+      <h1 className="rule-card--title">{t("Game Rules")}</h1>
       <div className="rule-card--wrapper">
         <Rules />
       </div>
@@ -50,7 +52,7 @@ const GameRulesCard = () => {
           startGame();
         }}
       >
-        Start
+        {t("Start")}
       </Button>
     </div>
   );

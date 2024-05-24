@@ -13,6 +13,8 @@ import SignUpCard from "./widget/sign-up-card/SignUpCard";
 
 import "./App.css";
 
+import "./features/i18n/I18n";
+
 function App() {
   return (
     <BrowserRouter>

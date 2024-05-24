@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
@@ -31,7 +32,7 @@ const QuestionCard = ({
 }: QuestionCardProps) => {
   const [selectedAnswerId, setSelectedAnswerId] = useState("");
   const [isAnswered, setIsAnswered] = useState(false);
-
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
@@ -75,8 +76,14 @@ const QuestionCard = ({
     <div className="question-card">
       <div className="question-card__wrapper">
         <header className="question-card__header">
-          <h2 className="question-card__title">Question {questionNumber}</h2>
-          <p className="question--card_points">Points: {score}</p>
+          <h2 className="question-card__title">
+            {" "}
+            {t("question_title", { questionNumber })}
+          </h2>
+          <p className="question--card_points">
+            {t("points_text", { score })}
+            {score}
+          </p>
         </header>
         {isLoading ? <Loader></Loader> : null}
         <main className="question-card__main">

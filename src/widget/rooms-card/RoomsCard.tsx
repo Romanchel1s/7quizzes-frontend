@@ -2,6 +2,7 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
@@ -18,6 +19,7 @@ const RoomsCard = () => {
   const setRoom = setCurrentRoom();
   const rule = getRules();
   const rooms = useSelector((state: RootState) => state.roomReducer);
+  const { t } = useTranslation();
 
   useEffect(() => {
     getRoom(dispatch);
@@ -32,7 +34,7 @@ const RoomsCard = () => {
 
   return (
     <div className="answer-card">
-      <h1 className="answer-card--title">Game rooms</h1>
+      <h1 className="answer-card--title">{t("Game rooms")}</h1>
       <p className="answer-card--text">
         You can join any room or{" "}
         <a className="answer-card--link" onClick={handleNavigate}>

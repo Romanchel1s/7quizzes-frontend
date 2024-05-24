@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -32,6 +33,7 @@ const SignInCard = () => {
   ).errorText;
   const errorSet = setError();
   const clear = clearError();
+  const { t } = useTranslation();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,7 +49,7 @@ const SignInCard = () => {
 
   return (
     <form onSubmit={handleSubmit} className="sign-in-card">
-      <h1 className="sign-in-card--title">Sign in</h1>
+      <h1 className="sign-in-card--title">{t("Sign in")}</h1>
       <div className="sign-in-card--wrapper">
         <label className="sign-in-card--label" htmlFor="email">
           Email
@@ -65,11 +67,13 @@ const SignInCard = () => {
       ></PasswordInput>
       {errorText ? <p className="sign-in-card--error">{errorText}</p> : null}
       <Button className="sign-in-card--button" type={"submit"} disabled={false}>
-        Continue
+        {t("Continue")}
       </Button>
-      <p className="sign-in-card--describe">Don’t have an account yet?</p>
+      <p className="sign-in-card--describe">
+        {t("Don’t have an account yet?")}
+      </p>
       <Link className="sign-in-card--link" to="/signup">
-        Register instead
+        {t("Register instead")}
       </Link>
     </form>
   );
