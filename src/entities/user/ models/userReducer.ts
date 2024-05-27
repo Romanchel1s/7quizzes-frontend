@@ -3,11 +3,13 @@ import { SET_AUTHORIZED } from "./userAction";
 interface UserState {
   authorized: boolean;
   userName: string;
+  playerId: string;
 }
 
 const initialState: UserState = {
   authorized: false,
   userName: "",
+  playerId: "",
 };
 export const userReducer = (
   state = initialState,
@@ -15,6 +17,7 @@ export const userReducer = (
     type: string;
     authorized: boolean;
     userName: string;
+    playerId: string;
   }
 ) => {
   switch (action.type) {
@@ -23,6 +26,7 @@ export const userReducer = (
         ...state,
         authorized: action.authorized,
         userName: action.userName,
+        playerId: action.playerId,
       };
     default:
       return state;

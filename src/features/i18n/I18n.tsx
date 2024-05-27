@@ -4,7 +4,7 @@ import i18n from "i18next";
 const resources = {
   en: {
     translation: {
-      "Create room": "Create rooooom",
+      "Create room": "Create room",
       "Room name": "Room name",
       Continue: "Continue",
       score_text: "Score: {{score}} points",

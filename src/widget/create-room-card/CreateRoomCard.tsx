@@ -1,9 +1,7 @@
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
-import { RootState } from "src/app/store";
 import CloseCross from "src/assets/close-cross.svg?react";
 import { createRoom } from "src/entities/room/api/roomApi";
 import Button from "src/shared/ui/button/Button";
@@ -29,13 +27,9 @@ const CreateRoomCard = () => {
   const roomField = useFormField();
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const playerId = useSelector(
-    (state: RootState) => state.roomReducer
-  ).playerId;
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await createRoom(playerId, roomField.value);
+    await createRoom(roomField.value);
     navigate("/");
   };
 

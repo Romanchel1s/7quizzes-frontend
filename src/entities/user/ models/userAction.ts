@@ -21,6 +21,7 @@ export const setAuthorized = () => {
       type: SET_AUTHORIZED,
       authorized: true,
       userName: userResponse.name,
+      playerId: userResponse.playerId,
     });
   };
 };

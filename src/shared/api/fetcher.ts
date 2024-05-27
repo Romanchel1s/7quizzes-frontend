@@ -75,3 +75,25 @@ export const postWithoutResponse = async (url: string, data: unknown) => {
     }
   });
 };
+
+export const postWithTokenAndWithoutResponse = async (
+  url: string,
+  data: unknown
+) => {
+  const token = localStorage.getItem("token");
+  if (!token) {
+    throw new Error("Токен не найден в localStoragа");
+  }
+  return fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
+  }).then((response) => {
+    if (!response.ok) {
+      throw new Error(`${response.status}`);
+    }
+  });
+};

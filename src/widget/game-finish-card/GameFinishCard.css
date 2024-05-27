@@ -31,8 +31,24 @@
 
 .game-finish-button {
   margin-top: 67px;
-  margin-bottom: 85px;
+  margin-bottom: 10px;
   font-size: 20px;
   font-weight: 500;
   line-height: 23px;
+}
+
+.game-finish-card--table {
+  margin-top: 10px;
+  margin-left: 95px;
+}
+
+.game-finish-button__choose {
+  margin-bottom: 85px;
+  font-family: var(--main-font);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 23.44px;
+  color: #06f;
+  background: #fff;
+  border: 1px solid #06f;
 }

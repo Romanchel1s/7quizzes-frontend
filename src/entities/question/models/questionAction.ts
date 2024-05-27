@@ -1,14 +1,11 @@
 import { Dispatch } from "redux";
 
 import {
-  fetchFirstQestion,
-  fetchQuestionDataApi,
-  postAnswer,
-} from "src/entities/game/api/gameApi";
-import {
   fetchAnswerData,
   fetchQuestionData,
 } from "src/entities/game/api/gameApi.mock";
+
+import { fetchQuestion, postAnswer, startGame } from "../api/questionApi";
 
 export const SET_FIRST_QUESTION = "SET_FIRST_QUESTION";
 export const ANSWER_QUESTION = "ANSWER_QUESTION";
@@ -17,27 +14,24 @@ export const CLEAR_QUESTION = "CLEAR_QUESTION";
 const useFeature: boolean = import.meta.env.VITE_MOCKED === "true";
 
 export const getFirstQuestion = () => {
-  return async (dispatch: Dispatch, roomID: string, playerId: string) => {
+  return async (dispatch: Dispatch, roomId: string) => {
     try {
       if (useFeature) {
         const questionData = await fetchQuestionData();
         dispatch({
           type: SET_FIRST_QUESTION,
           questionId: questionData.questionId,
-          roomId: roomID,
+          roomId: roomId,
           questionText: questionData.questionText,
           answersList: questionData.answersList,
         });
       } else {
-        const data = await fetchFirstQestion(roomID, playerId);
-        const questionData = await fetchQuestionDataApi(
-          roomID,
-          data.questionId
-        );
+        const data = await startGame(roomId);
+        const questionData = await fetchQuestion(roomId, data.questionId);
         dispatch({
           type: SET_FIRST_QUESTION,
           questionId: questionData.questionId,
-          roomId: roomID,
+          roomId: roomId,
           questionText: questionData.questionText,
           answersList: questionData.answersList,
         });
@@ -76,7 +70,7 @@ export const getQuestion = (
 ) => {
   return async (dispatch: Dispatch) => {
     try {
-      const data = await fetchQuestionDataApi(roomId, nextQuestionId);
+      const data = await fetchQuestion(roomId, nextQuestionId);
       dispatch({
         type: SET_QUESTION,
         questionId: data.questionId,
@@ -94,8 +88,7 @@ export const getQuestion = (
 export const answerQuestion = (
   roomId: string,
   questionId: string,
-  answerId: string,
-  playerId: string
+  answerId: string
 ) => {
   return async (dispatch: Dispatch) => {
     try {
@@ -108,12 +101,7 @@ export const answerQuestion = (
           score: data.totalScore,
         });
       } else {
-        const answerData = await postAnswer(
-          roomId,
-          questionId,
-          answerId,
-          playerId
-        );
+        const answerData = await postAnswer(roomId, questionId, answerId);
         dispatch({
           type: ANSWER_QUESTION,
           correctAnswerId: answerData.correctAnswerId,

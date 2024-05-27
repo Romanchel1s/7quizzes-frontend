@@ -1,5 +1,3 @@
-import { v4 as uuidv4 } from "uuid";
-
 import {
   SET_CURRENT_ROOM,
   SET_ROOMS,
@@ -12,16 +10,14 @@ interface Room {
 
 interface RoomState {
   rooms: Room[];
-  playerId: string;
   currentRoomId: string;
+  currentRoomOwnerId: string;
 }
-
-const id = uuidv4();
 
 const initialState: RoomState = {
   rooms: [],
-  playerId: id,
-  currentRoomId: "null",
+  currentRoomId: "",
+  currentRoomOwnerId: "",
 };
 
 export const roomReducer = (
@@ -30,6 +26,7 @@ export const roomReducer = (
     type: string;
     rooms: Room[];
     currentRoomId: string;
+    currentRoomOwnerId: string;
   }
 ) => {
   switch (action.type) {
@@ -42,6 +39,7 @@ export const roomReducer = (
       return {
         ...state,
         currentRoomId: action.currentRoomId,
+        currentRoomOwnerId: action.currentRoomOwnerId,
       };
     default:
       return state;

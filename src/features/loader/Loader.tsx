@@ -1,4 +1,4 @@
-import { Spinner } from "react-bootstrap"; // Предполагается использование библиотеки React Bootstrap
+import { Spinner } from "react-bootstrap";
 
 const Loader = () => {
   return (
@@ -7,7 +7,7 @@ const Loader = () => {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        height: "100vh",
+        height: "629px",
       }}
     >
       <Spinner animation="border" role="status">
