@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -20,9 +20,27 @@ const RoomsCard = () => {
   const rule = getRules();
   const rooms = useSelector((state: RootState) => state.roomReducer);
   const { t } = useTranslation();
+  const shouldContinueRef = useRef(true);
+
+  const stopFunction = () => {
+    shouldContinueRef.current = false;
+  };
+
+  const subscribe = async () => {
+    try {
+      await getRoom(dispatch);
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+      console.log("ya tut");
+      if (shouldContinueRef.current) {
+        subscribe();
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
 
   useEffect(() => {
-    getRoom(dispatch);
+    subscribe();
     rule(dispatch);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -48,6 +66,7 @@ const RoomsCard = () => {
               className="answer-card__button"
               onClick={() => {
                 setRoom(dispatch, answer.roomId);
+                stopFunction();
                 navigate("/rules");
               }}
             >

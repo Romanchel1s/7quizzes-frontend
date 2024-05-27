@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -20,14 +21,42 @@ const GameFinishCard = () => {
     (state: RootState) => state.roomReducer.currentRoomId
   );
   const getGame = getGameStatus();
+  const shouldContinueRef = useRef(true);
+
+  const stopFunction = async () => {
+    shouldContinueRef.current = false;
+  };
+
+  const subscribe = async () => {
+    try {
+      await getGame(dispatch, roomId);
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      console.log("ya tut");
+      if (shouldContinueRef.current) {
+        subscribe();
+      }
+    } catch (error) {
+      alert("The owner left the room");
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      stopFunction();
+      navigate("/");
+    }
+  };
+
+  useEffect(() => {
+    subscribe();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const chooseRoom = async () => {
+    await stopFunction();
     await leaveRoom();
-    await getGame(dispatch, roomId);
     await clear(dispatch);
     navigate("/");
   };
   const playAgain = async () => {
+    await stopFunction();
+    await clear(dispatch);
     navigate("/rules");
   };
   return (

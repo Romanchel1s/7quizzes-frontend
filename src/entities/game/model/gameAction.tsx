@@ -19,6 +19,7 @@ export const getGameStatus = () => {
       });
     } catch (error) {
       console.error("Error getting game status:", error);
+      throw error;
     }
   };
 };

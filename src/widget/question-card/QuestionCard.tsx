@@ -73,7 +73,10 @@ const QuestionCard = ({
         subscribe();
       }
     } catch (error) {
-      console.error("Error:", error);
+      alert("The owner left the room");
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      stopFunction();
+      navigate("/");
     }
   };
 
@@ -85,10 +88,13 @@ const QuestionCard = ({
   useEffect(() => {
     if (game.status == "READY_TO_START") {
       setIsLoading(true);
-    } else {
+    } else if (game.status == "IN_PROGRESS") {
       setIsLoading(false);
+    } else if (game.status == "FINISHED") {
+      stopFunction();
+      navigate("/finish");
     }
-  }, [game.status]);
+  }, [game.status, navigate]);
 
   const sendAnswer = () => {
     setIsLoading(true);
