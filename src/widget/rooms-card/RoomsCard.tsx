@@ -1,6 +1,3 @@
-/* eslint-disable jsx-a11y/no-static-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable jsx-a11y/anchor-is-valid */
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
@@ -46,18 +43,21 @@ const RoomsCard = () => {
   }, []);
 
   const handleNavigate = () => {
-    // Ваш код обработчика события
     navigate("/create");
   };
 
   return (
     <div className="answer-card">
-      <h1 className="answer-card--title">{t("Game rooms")}</h1>
+      <h1 className="answer-card--title">{t("game_rooms")}</h1>
       <p className="answer-card--text">
-        You can join any room or{" "}
-        <a className="answer-card--link" onClick={handleNavigate}>
-          create <br /> your own room
-        </a>
+        {t("join")}{" "}
+        <span
+          className="answer-card--link"
+          aria-hidden="true"
+          onClick={handleNavigate}
+        >
+          {t("create")} <br /> {t("own_room")}
+        </span>
       </p>
       <ul className="answer-card--list">
         {rooms.rooms.map((answer) => (

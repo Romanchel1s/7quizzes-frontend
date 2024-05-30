@@ -50,7 +50,7 @@ const SignUpCard = () => {
       <h1 className="sign-in-card--title">{t("Registration")}</h1>
       <div className="sign-in-card--wrapper">
         <label className="sign-in-card--label" htmlFor="text">
-          Name
+          {t("name")}
         </label>
         <input
           className={`sign-in-card--input ${errorText ? "error" : ""}`}
@@ -60,7 +60,7 @@ const SignUpCard = () => {
       </div>
       <div className="sign-in-card--wrapper">
         <label className="sign-in-card--label" htmlFor="email">
-          Email
+          {t("email")}
         </label>
         <input
           className={`sign-in-card--input ${errorText ? "error" : ""}`}
@@ -85,11 +85,11 @@ const SignUpCard = () => {
             : false
         }
       >
-        {t("Continue")}
+        {t("continue")}
       </Button>
-      <p className="sign-in-card--describe">{t("Already have an account?")}</p>
+      <p className="sign-in-card--describe">{t("have_account")}</p>
       <Link className="sign-in-card--link" to="/signin">
-        {t("Sign in")}
+        {t("sign_in")}
       </Link>
     </form>
   );

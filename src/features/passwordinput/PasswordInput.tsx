@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import CloseEye from "../../assets/close-eye.svg?react";
 import OpenEye from "../../assets/open-eye.svg?react";
@@ -20,6 +21,7 @@ const PasswordInput = ({
   formError,
 }: PasswordInputProps) => {
   const [showPassword, setShowPassword] = useState(false);
+  const { t } = useTranslation();
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
@@ -28,13 +30,12 @@ const PasswordInput = ({
   return (
     <div className={className}>
       <label className="password-input__label" htmlFor="password">
-        Password
+        {t("password")}
       </label>
       <div className="password-input__wrapper">
         <input
-          style={showPassword ? { fontSize: "18px" } : { fontSize: "30px" }}
           id="password"
-          className={`password-input ${formError ? "error" : ""}`}
+          className={`password-input ${showPassword ? "small-font" : "big-font"} ${formError ? "error" : ""}`}
           type={showPassword ? "text" : "password"}
           {...passwordField}
         />

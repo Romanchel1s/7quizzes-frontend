@@ -61,7 +61,7 @@ const GameFinishCard = () => {
   };
   return (
     <div className="game-finish-card">
-      <h1 className="game-finish-card--title">{t("Game finished")}</h1>
+      <h1 className="game-finish-card--title">{t("game_finish")}</h1>
       <table className="game-finish-card--table">
         <thead>
           <tr>
@@ -83,7 +83,7 @@ const GameFinishCard = () => {
         disabled={false}
         onClick={playAgain}
       >
-        Play again
+        {t("play_again")}
       </Button>
       <Button
         className="game-finish-button__choose"

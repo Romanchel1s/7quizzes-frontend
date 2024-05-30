@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import Button from "src/shared/ui/button/Button";
 
 import "./AnswerQuestion.css";
@@ -7,9 +9,10 @@ const handleClick = () => {
 };
 
 const AnswerQuestion = () => {
+  const { t } = useTranslation("answer-question");
   return (
     <Button className="answer-button" disabled={false} onClick={handleClick}>
-      Answer
+      {t("answer")}
     </Button>
   );
 };

@@ -6,7 +6,7 @@ import { getQuestion } from "src/entities/question/models/questionAction";
 import QuestionCard from "src/widget/question-card/QuestionCard";
 
 const GameProcess = () => {
-  const questionD = useSelector((state: RootState) => state.questionReducer);
+  const questionData = useSelector((state: RootState) => state.questionReducer);
   const game = useSelector((state: RootState) => state.gameReducer);
   const roomId = useSelector(
     (state: RootState) => state.roomReducer.currentRoomId
@@ -24,10 +24,10 @@ const GameProcess = () => {
   return (
     <>
       <QuestionCard
-        questionNumber={questionD.questionNumber || 0}
-        score={questionD.score}
-        description={questionD?.questionText || ""}
-        answers={questionD?.answersList || []}
+        questionNumber={questionData.questionNumber || 0}
+        score={questionData.score}
+        description={questionData?.questionText || ""}
+        answers={questionData?.answersList || []}
       />
     </>
   );

@@ -41,10 +41,10 @@ const CreateRoomCard = () => {
       <button className="modal-close" onClick={onClick}>
         <CloseCross></CloseCross>
       </button>
-      <h1 className="create-room-card--title">{t("Create room")}</h1>
+      <h1 className="create-room-card--title">{t("create_room")}</h1>
 
       <label className="create-room-card--label" htmlFor="email">
-        {t("Room name")}
+        {t("room_name")}
       </label>
       <input className="create-room-card--input" type="text" {...roomField} />
       <Button
@@ -52,7 +52,7 @@ const CreateRoomCard = () => {
         type={"submit"}
         disabled={roomField.isEmpty ? true : false}
       >
-        {t("Continue")}
+        {t("continue")}
       </Button>
     </form>
   );

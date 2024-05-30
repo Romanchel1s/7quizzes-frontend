@@ -18,6 +18,11 @@ interface QuestionState {
   score: number;
 }
 
+interface Answer {
+  answerId: string;
+  answerText: string;
+}
+
 const initialState: QuestionState = {
   questionId: "",
   roomId: "",
@@ -35,7 +40,7 @@ export const questionReducer = (
     questionId: string;
     roomId: string;
     questionText: string;
-    answersList: { answerId: string; answerText: string }[];
+    answersList: Answer[];
     correctAnswerId: string;
     questionNumber: number;
     score: number;

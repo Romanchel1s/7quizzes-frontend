@@ -13,7 +13,7 @@ export const getRules = () => {
         payload: data.rules,
       });
     } catch (error) {
-      console.error("Ошибка при получении правил:", error);
+      console.error("Error getting rules:", error);
     }
   };
 };

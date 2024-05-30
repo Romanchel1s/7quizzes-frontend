@@ -82,7 +82,7 @@ export const postWithTokenAndWithoutResponse = async (
 ) => {
   const token = localStorage.getItem("token");
   if (!token) {
-    throw new Error("Токен не найден в localStoragа");
+    throw new Error("Token not found");
   }
   return fetch(url, {
     method: "POST",

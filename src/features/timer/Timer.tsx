@@ -7,42 +7,32 @@ const Timer = () => {
   const [isActive, setIsActive] = useState(true);
 
   useEffect(() => {
-    let isMounted = true;
-
-    const startTimer = async () => {
-      while (isActive && isMounted && seconds > 0) {
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        if (isMounted) {
-          setSeconds((prevSeconds) => prevSeconds - 1);
-        }
-      }
-
-      if (seconds === 0) {
-        setIsActive(false);
-      }
-    };
-
-    if (isActive) {
-      startTimer();
+    if (!isActive) {
+      return;
     }
 
+    const intervalId = setInterval(() => {
+      setSeconds((prevSeconds) => {
+        if (prevSeconds > 0) {
+          return prevSeconds - 1;
+        } else {
+          clearInterval(intervalId);
+          setIsActive(false);
+          return 0;
+        }
+      });
+    }, 1000);
+
     return () => {
-      isMounted = false;
+      clearInterval(intervalId);
     };
-  }, [isActive, seconds]);
+  }, [isActive]);
 
-  // const handleStart = () => {
-  //   setIsActive(true);
-  // };
-
-  // const handleStop = () => {
-  //   setIsActive(false);
-  // };
-
-  // const handleReset = () => {
-  //   setIsActive(false);
-  //   setSeconds(120);
-  // };
+  useEffect(() => {
+    if (seconds === 0) {
+      setIsActive(false);
+    }
+  }, [seconds]);
 
   return (
     <div className="timer">

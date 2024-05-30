@@ -47,7 +47,7 @@ const GameRulesCard = () => {
   return (
     <div className="rule-card">
       {loading ? <Loader /> : null}
-      <h1 className="rule-card--title">{t("Game Rules")}</h1>
+      <h1 className="rule-card--title">{t("game_rules")}</h1>
       <div className="rule-card--wrapper">
         <Rules />
       </div>

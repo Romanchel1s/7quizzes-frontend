@@ -49,7 +49,7 @@ const SignInCard = () => {
 
   return (
     <form onSubmit={handleSubmit} className="sign-in-card">
-      <h1 className="sign-in-card--title">{t("Sign in")}</h1>
+      <h1 className="sign-in-card--title">{t("sign_in")}</h1>
       <div className="sign-in-card--wrapper">
         <label className="sign-in-card--label" htmlFor="email">
           Email
@@ -67,13 +67,11 @@ const SignInCard = () => {
       ></PasswordInput>
       {errorText ? <p className="sign-in-card--error">{errorText}</p> : null}
       <Button className="sign-in-card--button" type={"submit"} disabled={false}>
-        {t("Continue")}
+        {t("continue")}
       </Button>
-      <p className="sign-in-card--describe">
-        {t("Don’t have an account yet?")}
-      </p>
+      <p className="sign-in-card--describe">{t("dont_have_account")}</p>
       <Link className="sign-in-card--link" to="/signup">
-        {t("Register instead")}
+        {t("reg_instead")}
       </Link>
     </form>
   );
