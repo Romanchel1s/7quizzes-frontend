@@ -18,7 +18,8 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*", "public/*"]
-    }
+    },
+    "types": ["vite-plugin-svgr/client"]
   },
   "include": ["./**/*"],
   "references": [{ "path": "./tsconfig.node.json" }]

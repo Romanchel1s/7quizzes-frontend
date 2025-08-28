@@ -7,6 +7,7 @@ type ButtonProps = {
   disabled: boolean;
   children: ReactNode;
   onClick?: () => void;
+  type?: "submit" | "reset" | "button" | undefined;
 };
 
 const Button = ({
@@ -14,6 +15,7 @@ const Button = ({
   disabled = false,
   onClick,
   children,
+  type,
 }: ButtonProps) => {
   const handleClick = () => {
     if (onClick) {
@@ -29,6 +31,7 @@ const Button = ({
       disabled={disabled}
       onClick={handleClick}
       style={{ cursor: disabled ? "not-allowed" : "pointer" }}
+      type={type}
     >
       {children}
     </button>

@@ -1,0 +1,10 @@
+{
+  "questionId": "1",
+  "points": 10,
+  "questionText": "What is the capital of Germany?",
+  "answersList": [
+    { "answerId": "2", "answerText": "Paris" },
+    { "answerId": "3", "answerText": "Berlin" },
+    { "answerId": "1", "answerText": "London" }
+  ]
+}

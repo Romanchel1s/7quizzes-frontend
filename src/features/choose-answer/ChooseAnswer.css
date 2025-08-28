@@ -9,10 +9,17 @@ ul {
   max-width: 685px;
 }
 
-.answer-list__item-button {
+.answer-list__item-input {
+  display: none;
+}
+
+.answer-list__item-label {
+  position: relative;
+  display: inline-block;
   width: 100%;
   max-width: var(--answer-button-width);
-  height: var(--answer-button-height);
+  height: 40px;
+  padding-top: 17px;
   padding-right: 25px;
   padding-left: 25px;
   margin-bottom: 15px;
@@ -23,15 +30,42 @@ ul {
   color: var(--answer-text-color);
   text-align: left;
   letter-spacing: 0;
+  cursor: pointer;
   background: var(--answer-button-color-active);
   border: none;
   border-radius: 10px;
 }
 
-.answer-list__item-button:hover {
+.answer-list__item-label:hover {
   background: var(--answer-button-color-hover);
 }
 
-.answer-list__item-button:focus {
+.selected-label {
   background: var(--answer-button-color-onclick);
+}
+
+.selected-label:hover {
+  background: var(--answer-button-color-onclick);
+}
+
+.correct-label {
+  background: #ccffe0;
+}
+
+.correct-label:hover {
+  background: #ccffe0;
+}
+
+.incorrect-label {
+  background: #ffd9d9;
+}
+
+.incorrect-label:hover {
+  background: #ffd9d9;
+}
+
+.answer-list__item-icon {
+  position: absolute;
+  top: 15px;
+  right: 30px;
 }

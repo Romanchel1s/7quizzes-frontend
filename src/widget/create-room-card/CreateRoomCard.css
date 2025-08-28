@@ -1,0 +1,70 @@
+.create-room-card--form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 760px;
+  margin-top: 157px;
+  background-color: white;
+  border-radius: 20px;
+}
+
+.create-room-card--title {
+  margin-top: 50px;
+  margin-bottom: 26px;
+  font-family: var(--main-font);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 37.5px;
+  color: var(--layout-link-color);
+  text-align: center;
+}
+
+.create-room-card--input {
+  width: 358px;
+  height: 50px;
+  padding-left: 20px;
+  margin-bottom: 15px;
+  margin-left: 191px;
+  font-family: var(--main-font);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 21.09px;
+  border: var(--input-border-active);
+  border-radius: 10px;
+}
+
+.create-room-card--input:focus {
+  border: var(--input-border-focus);
+  outline: none;
+}
+
+.create-room-card--label {
+  margin-top: 35px;
+  margin-left: 191px;
+  font-family: var(--main-font);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 21.09px;
+  color: var(--layout-link-color);
+}
+
+.create-room-card--button {
+  align-self: center;
+  margin-top: 40px;
+  margin-bottom: 80px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 23.44px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 20px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}

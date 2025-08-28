@@ -1,12 +1,33 @@
-import QuestionCard from "../../widget/question-card/QuestionCard";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+
+import { RootState } from "src/app/store";
+import { getQuestion } from "src/entities/question/models/questionAction";
+import QuestionCard from "src/widget/question-card/QuestionCard";
 
 const GameProcess = () => {
+  const questionData = useSelector((state: RootState) => state.questionReducer);
+  const game = useSelector((state: RootState) => state.gameReducer);
+  const roomId = useSelector(
+    (state: RootState) => state.roomReducer.currentRoomId
+  );
+  const dispatch = useDispatch();
+  const [isFetched, setIsFetched] = useState(false);
+
+  useEffect(() => {
+    if (!isFetched && game.status == "IN_PROGRESS") {
+      const getQ = getQuestion(roomId, game.questionId, 0);
+      getQ(dispatch);
+      setIsFetched(true);
+    }
+  }, [game.status, roomId, game.questionId, dispatch, isFetched]);
   return (
     <>
       <QuestionCard
-        questionNumber={1}
-        points={0}
-        description="Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat?"
+        questionNumber={questionData.questionNumber || 0}
+        score={questionData.score}
+        description={questionData?.questionText || ""}
+        answers={questionData?.answersList || []}
       />
     </>
   );

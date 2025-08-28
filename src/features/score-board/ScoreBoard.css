@@ -1,0 +1,30 @@
+.score-board {
+  width: 100%;
+  max-width: 332px;
+  background: #fff;
+  border-radius: 20px;
+}
+
+table {
+  padding: 39px 36px;
+}
+
+th {
+  padding-right: 146px;
+  padding-bottom: 10px;
+  font-family: var(--main-font);
+  font-size: 20px;
+  font-weight: 700;
+  font-weight: bold;
+  line-height: 23.44px;
+  text-align: left;
+}
+
+td {
+  padding: 5px 0;
+  font-family: var(--main-font);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 23.44px;
+  text-align: left;
+}

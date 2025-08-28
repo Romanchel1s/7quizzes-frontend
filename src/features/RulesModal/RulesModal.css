@@ -1,0 +1,9 @@
+.rules-modal--title {
+  margin-bottom: 40px;
+  font-family: var(--main-font);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 37.5px;
+  color: var(--game-rule-text-color);
+  text-align: center;
+}
